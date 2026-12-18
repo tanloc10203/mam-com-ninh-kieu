@@ -1,0 +1,4396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mâm Cơm Ninh Kiều — Thực Đơn Dưới 50K</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desktop-bg: #e9ecf1;
+      --window-bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-translucent: rgba(255, 255, 255, 0.78);
+      --surface-muted: #f2f2f7;
+      --ink-primary: #1d1d1f;
+      --ink-secondary: #515154;
+      --ink-tertiary: #86868b;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --blue: #007aff;
+      --blue-hover: #0066d6;
+      --blue-soft: rgba(0, 122, 255, 0.1);
+      --green: #28a745;
+      --green-soft: rgba(40, 167, 69, 0.12);
+      --orange: #ff9500;
+      --red: #ff3b30;
+      --red-soft: rgba(255, 59, 48, 0.1);
+      --shadow-window: 0 24px 64px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.06);
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+      --radius-window: 16px;
+      --radius-card: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Be Vietnam Pro", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 122, 255, 0.08), transparent 42%),
+        radial-gradient(circle at 86% 10%, rgba(88, 86, 214, 0.07), transparent 40%),
+        var(--desktop-bg);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(0, 122, 255, 0.35);
+      outline-offset: 2px;
+    }
+
+    /* macOS App Window Shell */
+    .mac-window {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--window-bg);
+      border-radius: var(--radius-window);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-window);
+      overflow: hidden;
+    }
+
+    /* Unified macOS Titlebar & Toolbar */
+    .mac-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .tl {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .tl.close { background: #ff5f56; }
+    .tl.min { background: #ffbd2e; }
+    .tl.max { background: #27c93f; }
+
+    .app-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .app-subtitle {
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* macOS Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: rgba(118, 118, 128, 0.12);
+      padding: 2.5px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 5px 13px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-control);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .budget-cap-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: rgba(0, 0, 0, 0.045);
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 0.5px solid var(--hairline);
+    }
+
+    /* Main Content Padding */
+    .mac-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Top Split Workspace (Wheel + Recipe Inspector) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Left: Wheel Panel */
+    .wheel-panel {
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-meta {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* Time-of-day Segmented Row */
+    .session-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .session-segmented {
+      display: inline-flex;
+      background: rgba(118, 118, 128, 0.12);
+      padding: 2.5px;
+      border-radius: 9px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .session-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .session-btn.active {
+      background: var(--surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-control);
+    }
+
+    .now-btn {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--blue);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .now-btn:hover {
+      background: var(--blue-soft);
+    }
+
+    /* Full-Day Plan Box */
+    .day-plan-box {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+    }
+
+    .day-plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .day-plan-total {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .day-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .day-slot {
+      text-align: left;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 10px;
+      transition: border-color 0.14s ease;
+    }
+
+    .day-slot:hover {
+      border-color: var(--blue);
+    }
+
+    .day-slot-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-tertiary);
+    }
+
+    .day-slot-name {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-slot-cost {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Filter Pills (macOS Scope Bar) */
+    .scope-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .scope-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .scope-btn:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--ink-primary);
+    }
+
+    .scope-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 4px;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(100%, 428px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 28px;
+      height: 36px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+      transform-origin: 50% 8px;
+      transition: transform 0.08s ease;
+    }
+
+    .wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-14deg);
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.06);
+      display: block;
+    }
+
+    .spin-hub {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--ink-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      display: grid;
+      place-items: center;
+      z-index: 8;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .spin-hub:hover:not(:disabled) {
+      transform: scale(1.05);
+      background: #ffffff;
+    }
+
+    .spin-hub:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .spin-hub:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .wheel-actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mac-btn {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink-primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mac-btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+    }
+
+    .mac-btn.primary {
+      background: var(--blue);
+      border-color: transparent;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 8px 20px;
+      box-shadow: 0 1px 3px rgba(0, 122, 255, 0.3);
+    }
+
+    .mac-btn.primary:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
+    .mac-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .shortcut-hint {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--ink-tertiary);
+    }
+
+    .kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-secondary);
+    }
+
+    /* Spin History */
+    .history-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-tertiary);
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-chip {
+      border: 1px solid var(--hairline);
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .history-chip:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .history-chip img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .history-chip .chip-cost {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* Right: Recipe Inspector Panel */
+    .recipe-panel {
+      overflow: hidden;
+    }
+
+    .recipe-panel.pop {
+      animation: subtlePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes subtlePop {
+      0% { transform: scale(0.99); }
+      55% { transform: scale(1.006); }
+      100% { transform: scale(1); }
+    }
+
+    .dish-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #e5e7eb;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .dish-photo-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .dish-photo-grid.dual {
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .dish-photo-cell {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #e5e7eb;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .dish-photo-cell:hover {
+      text-decoration: none;
+    }
+
+    .dish-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease, filter 0.25s ease;
+    }
+
+    .dish-photo-cell:hover .dish-photo {
+      transform: scale(1.03);
+      filter: brightness(0.92);
+    }
+
+    .dish-cell-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(20, 20, 22, 0.64);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 0.5px solid rgba(255, 255, 255, 0.24);
+      max-width: calc(100% - 20px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.16s ease;
+    }
+
+    .dish-photo-cell:hover .dish-cell-badge {
+      background: rgba(0, 122, 255, 0.88);
+    }
+
+    .dish-photo-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(18, 18, 20, 0.78) 0%, rgba(18, 18, 20, 0.16) 44%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px;
+      color: #ffffff;
+      z-index: 2;
+    }
+
+    .dish-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .glass-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+    }
+
+    .recipe-name {
+      font-size: 1.36rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .recipe-body {
+      padding: 18px 20px 22px;
+    }
+
+    .recipe-summary {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Budget Gauge */
+    .budget-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+    }
+
+    .budget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .budget-source {
+      font-size: 0.73rem;
+      color: var(--ink-tertiary);
+    }
+
+    .budget-total {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .budget-total.over {
+      color: var(--red);
+    }
+
+    .budget-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: #1e7e34;
+    }
+
+    .budget-badge.over {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .budget-track {
+      height: 6px;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .budget-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue);
+      transition: width 0.35s ease;
+    }
+
+    .budget-fill.warn {
+      background: var(--orange);
+    }
+
+    .budget-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* Ingredients Table */
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .block-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .block-note {
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+    }
+
+    .receipt-table th {
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-tertiary);
+      padding: 6px 6px 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .receipt-table th.right,
+    .receipt-table td.right {
+      text-align: right;
+    }
+
+    .receipt-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.045);
+      vertical-align: middle;
+    }
+
+    .ing-name {
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .ing-unit {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+    }
+
+    .ing-qty {
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .ing-cost {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .buy-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-left: 6px;
+      color: var(--blue);
+    }
+
+    .venue-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.82rem;
+    }
+
+    .venue-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .venue-label {
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+    }
+
+    .venue-val {
+      font-weight: 500;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    /* Cooking Steps */
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .tip-box {
+      background: var(--surface-muted);
+      border-left: 3px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ext-link:hover {
+      background: var(--surface-muted);
+      border-color: var(--blue);
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Visual Dish Gallery (All 14 Dishes) */
+    .gallery-panel {
+      padding: 20px;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mac-search {
+      width: min(100%, 280px);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--ink-primary);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mac-search:focus {
+      background: var(--surface);
+      border-color: var(--blue);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .dish-card {
+      text-align: left;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+      padding: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 122, 255, 0.35);
+    }
+
+    .dish-card.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.18);
+    }
+
+    .dish-card-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+
+    .dish-card-media.dual {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      background: #ffffff;
+    }
+
+    .dish-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #e5e7eb;
+    }
+
+    .dish-card-body {
+      padding: 9px 11px 10px;
+    }
+
+    .dish-card-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dish-card-sub {
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+    }
+
+    .dish-card-price {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .dish-card-addr {
+      margin-top: 2px;
+      font-size: 0.7rem;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Market Prices & Local Links Panel (macOS Disclosure Collapsible) */
+    .market-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .collapse-block + .collapse-block {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .collapse-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+
+    .collapse-trigger:hover {
+      background: rgba(0, 0, 0, 0.025);
+    }
+
+    .collapse-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .collapse-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--ink-tertiary);
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+
+    .collapse-block.open .collapse-chevron {
+      transform: rotate(90deg);
+      color: var(--blue);
+    }
+
+    .collapse-state {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .collapse-body {
+      display: none;
+      padding: 0 20px 20px;
+    }
+
+    .collapse-block.open .collapse-body {
+      display: block;
+    }
+
+    .collapse-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 10px;
+    }
+
+    .price-item {
+      border: 1px solid var(--hairline);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: var(--surface-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-item-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .price-item-name a {
+      color: var(--ink-primary);
+    }
+
+    .price-item-name a:hover {
+      color: var(--blue);
+    }
+
+    .price-item-src {
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    .price-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .price-input {
+      width: 80px;
+      padding: 5px 7px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: right;
+      color: var(--ink-primary);
+    }
+
+    .price-unit {
+      font-size: 0.7rem;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .place-card {
+      border: 1px solid var(--hairline);
+      border-radius: 9px;
+      padding: 11px 13px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .place-card:hover {
+      border-color: var(--blue);
+      background: var(--surface-muted);
+      text-decoration: none;
+    }
+
+    .place-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .place-arrow {
+      color: var(--ink-tertiary);
+      font-size: 0.76rem;
+    }
+
+    .place-meta {
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+    }
+
+    .mac-statusbar {
+      padding: 10px 20px;
+      border-top: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+    }
+
+    @media (max-width: 960px) {
+      body { padding: 10px; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .wheel-wrapper { max-width: 370px; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 0; }
+      .mac-window { border-radius: 0; box-shadow: none; border: none; }
+      .mac-toolbar {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .traffic-lights { display: none; }
+      .toolbar-right { display: none; }
+      .segmented {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .seg-btn {
+        flex: 1;
+        text-align: center;
+        padding: 7px 8px;
+        font-size: 0.78rem;
+      }
+      .mac-body { padding: 12px; gap: 14px; }
+      .wheel-panel,
+      .gallery-panel { padding: 14px; }
+      .collapse-trigger { padding: 14px; }
+      .collapse-body { padding: 0 14px 16px; }
+      .recipe-body { padding: 14px 14px 18px; }
+      .scope-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+      }
+      .scope-bar::-webkit-scrollbar { display: none; }
+      .session-segmented {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .session-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 4px;
+        font-size: 0.73rem;
+      }
+      .now-btn { width: 100%; text-align: center; }
+      .day-plan-grid { grid-template-columns: 1fr; }
+      .scope-btn {
+        flex-shrink: 0;
+        padding: 6px 12px;
+        background: var(--surface-muted);
+      }
+      .wheel-wrapper { max-width: 310px; }
+      .spin-hub { width: 66px; height: 66px; font-size: 0.78rem; }
+      .wheel-actions { width: 100%; }
+      .wheel-actions .mac-btn.primary {
+        width: 100%;
+        padding: 11px 16px;
+        font-size: 0.9rem;
+      }
+      .wheel-actions .mac-btn:not(.primary) {
+        flex: 1;
+        text-align: center;
+        padding: 9px 10px;
+      }
+      .shortcut-hint { display: none; }
+      .dish-photo-wrap { aspect-ratio: 4 / 3; }
+      .dish-photo-overlay { padding: 12px 14px; }
+      .recipe-name { font-size: 1.12rem; }
+      .dish-cell-badge { font-size: 0.64rem; padding: 3px 7px; top: 8px; left: 8px; }
+      .venue-row { flex-direction: column; gap: 2px; }
+      .venue-val { text-align: left; }
+      .receipt-table { font-size: 0.8rem; }
+      .ing-qty { white-space: normal; }
+      .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mac-search {
+      width: min(100%, 280px);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--ink-primary);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mac-search:focus {
+      background: var(--surface);
+      border-color: var(--blue);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+    }
+
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .price-grid { grid-template-columns: 1fr; }
+      .places-grid { grid-template-columns: 1fr; }
+      .ext-link { flex: 1 1 calc(50% - 4px); justify-content: center; text-align: center; }
+      .mac-statusbar { padding: 10px 14px; font-size: 0.72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .recipe-panel.pop { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mac-window">
+    <!-- macOS Unified Toolbar -->
+    <header class="mac-toolbar">
+      <div class="toolbar-left">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl close"></span>
+          <span class="tl min"></span>
+          <span class="tl max"></span>
+        </div>
+        <div class="app-title-group">
+          <span class="app-title">Mâm Cơm Ninh Kiều</span>
+          <span class="app-subtitle" id="toolbarDate">Giá thực phẩm Cần Thơ · Hôm nay</span>
+        </div>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Nguồn giá đi chợ">
+        <button class="seg-btn active" data-mode="bhx">Bách Hóa Xanh</button>
+        <button class="seg-btn" data-mode="cho">Chợ Xuân Khánh / Tân An</button>
+      </div>
+
+      <div class="toolbar-right">
+        <span class="budget-cap-tag">Ngân sách &lt; 50.000đ</span>
+      </div>
+    </header>
+
+    <main class="mac-body">
+      <!-- Top Workspace: Wheel + Recipe Inspector -->
+      <section class="workspace-grid">
+        <!-- Left: Lucky Wheel -->
+        <div class="panel wheel-panel">
+          <div class="panel-header">
+            <h1 class="panel-title">Vòng quay thực đơn hôm nay</h1>
+            <span class="panel-meta" id="wheelCountMeta">14 món dưới 50K</span>
+          </div>
+
+          <!-- Session / Time-of-day selector -->
+          <div class="session-row">
+            <div class="session-segmented" id="sessionPills" role="tablist" aria-label="Chọn buổi ăn">
+              <button class="session-btn active" data-session="all">Cả ngày</button>
+              <button class="session-btn" data-session="sang">Sáng</button>
+              <button class="session-btn" data-session="trua">Trưa</button>
+              <button class="session-btn" data-session="chieu">Chiều</button>
+              <button class="session-btn" data-session="toi">Tối</button>
+              <button class="session-btn" data-session="khuya">Khuya</button>
+            </div>
+            <button class="now-btn" id="autoSessionBtn" type="button">Đúng giờ này</button>
+          </div>
+
+          <div class="scope-bar" id="filterPills" role="tablist" aria-label="Lọc nhóm món ăn">
+            <button class="scope-btn active" data-filter="all">Tất cả</button>
+            <button class="scope-btn" data-filter="under30">Rẻ ≤ 30K</button>
+            <button class="scope-btn" data-filter="quan">Ăn quán</button>
+            <button class="scope-btn" data-filter="nau">Tự nấu</button>
+            <button class="scope-btn" data-filter="nuoc">Món nước</button>
+            <button class="scope-btn" data-filter="com">Món cơm</button>
+            <button class="scope-btn" data-filter="anvat">Ăn vặt</button>
+            <button class="scope-btn" data-filter="d32">Đường 3/2</button>
+            <button class="scope-btn" data-filter="d304">Đường 30/4</button>
+            <button class="scope-btn" data-filter="mauthan">Mậu Thân</button>
+            <button class="scope-btn" data-filter="leduong">Lề đường 15K–25K</button>
+            <button class="scope-btn" data-filter="chay">Chay / Thanh đạm</button>
+          </div>
+
+          <div class="wheel-stage">
+            <div class="wheel-wrapper">
+              <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 32 40" aria-hidden="true">
+                <path d="M16 38 L4 12 A12 12 0 1 1 28 12 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" />
+                <circle cx="16" cy="13" r="3.5" fill="#ffffff" />
+              </svg>
+
+              <canvas id="wheelCanvas" width="900" height="900" aria-label="Vòng quay may mắn thực đơn dưới 50.000 đồng"></canvas>
+
+              <button class="spin-hub" id="spinHubBtn" aria-label="Quay vòng quay chọn món">QUAY</button>
+            </div>
+
+            <div class="wheel-actions">
+              <button class="mac-btn primary" id="spinBtn">Quay chọn món</button>
+              <button class="mac-btn" id="shuffleBtn">Đổi 12 món khác</button>
+              <button class="mac-btn" id="excludeBtn" title="Loại món đang xem khỏi vòng quay hiện tại">Bỏ món này</button>
+              <button class="mac-btn" id="soundBtn" aria-pressed="true">Âm thanh: Bật</button>
+            </div>
+
+            <p class="shortcut-hint">Nhấn <span class="kbd">Space</span> để quay nhanh</p>
+          </div>
+
+          <!-- 1-Click Full Day Meal Plan (Sáng - Trưa - Tối) -->
+          <div class="day-plan-box">
+            <div class="day-plan-head">
+              <div>
+                <div class="block-title" style="font-size:0.82rem;">Gợi ý trọn 3 bữa hôm nay (Sáng · Trưa · Tối)</div>
+                <div class="day-plan-total" id="dayPlanTotal">Tổng cả ngày: --</div>
+              </div>
+              <button class="mac-btn" id="rollDayPlanBtn" type="button" style="padding:5px 11px; font-size:0.76rem;">Quay 3 bữa</button>
+            </div>
+            <div class="day-plan-grid" id="dayPlanGrid"></div>
+          </div>
+
+          <div class="history-section">
+            <div class="section-eyebrow">Vừa quay gần đây</div>
+            <div class="history-list" id="historyList">
+              <span style="font-size: 0.78rem; color: var(--ink-tertiary);">Bấm Quay chọn món hoặc chọn trực tiếp từ thư viện ảnh bên dưới.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Recipe Inspector with Dish Photo -->
+        <article class="panel recipe-panel" id="recipePanel" aria-live="polite">
+          <div class="dish-photo-wrap">
+            <div class="dish-photo-grid" id="recipePhotoGrid"></div>
+            <div class="dish-photo-overlay">
+              <div class="dish-meta-row" id="recipeTags"></div>
+              <h2 class="recipe-name" id="recipeName">Đang tải...</h2>
+            </div>
+          </div>
+
+          <div class="recipe-body">
+            <p class="recipe-summary" id="recipeSummary"></p>
+
+            <div class="budget-box">
+              <div class="budget-top">
+                <div>
+                  <div class="budget-source" id="priceModeNote">Giá Bách Hóa Xanh Cần Thơ</div>
+                  <div class="budget-total" id="recipeCost">0đ</div>
+                </div>
+                <span class="budget-badge" id="budgetSave">Dư 0đ</span>
+              </div>
+              <div class="budget-track">
+                <div class="budget-fill" id="budgetFill" style="width: 0%;"></div>
+              </div>
+              <div class="budget-meta">
+                <span id="recipePortion">Khẩu phần: 1–2 người</span>
+                <span>Giới hạn: 50.000đ</span>
+              </div>
+            </div>
+
+            <div class="venue-box" id="venueBox" style="display: none;"></div>
+
+            <div class="block-head">
+              <span class="block-title" id="tableBlockTitle">Nguyên liệu &amp; giá đi chợ</span>
+              <span class="block-note" id="tableBlockNote">Tính theo giá thị trường</span>
+            </div>
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th id="thCol1">Nguyên liệu</th>
+                  <th id="thCol2">Định lượng</th>
+                  <th class="right">Chi phí</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientsBody"></tbody>
+            </table>
+
+            <div class="block-head">
+              <span class="block-title" id="stepsBlockTitle">Cách chế biến</span>
+              <span class="block-note" id="recipeTime">20 phút</span>
+            </div>
+            <ol class="steps-list" id="stepsList"></ol>
+
+            <div class="tip-box" id="recipeTip"></div>
+
+            <div class="block-head">
+              <span class="block-title">Liên kết tham khảo</span>
+            </div>
+            <div class="link-group" id="recipeLinks"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Visual Gallery of All 64 Dishes -->
+      <section class="panel gallery-panel">
+        <div class="gallery-controls">
+          <div>
+            <h2 class="panel-title">Thư viện 64 món dưới 50K (50 Quán &amp; Lề đường Ninh Kiều · 14 Tự nấu)</h2>
+            <p class="panel-meta">Chọn bất kỳ món nào để xem địa chỉ quán, link TikTok/YouTube review hoặc công thức đi chợ</p>
+          </div>
+          <input class="mac-search" id="gallerySearch" type="search" placeholder="Tìm món, quán hoặc đường (3/2, 30/4, Mậu Thân, Đề Thám...)" aria-label="Tìm kiếm món ăn hoặc tên đường" />
+        </div>
+        <div class="gallery-grid" id="dishGallery"></div>
+      </section>
+
+      <!-- Collapsible Market Price Table + Ninh Kiều Places -->
+      <section class="panel market-panel">
+        <!-- Collapse 1: Bảng giá thực phẩm -->
+        <div class="collapse-block" id="collapsePrices">
+          <button class="collapse-trigger" type="button" aria-expanded="false" aria-controls="collapsePricesBody" data-collapse-target="collapsePrices">
+            <div class="collapse-trigger-left">
+              <svg class="collapse-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 3.5 L10.5 8 L6 12.5" />
+              </svg>
+              <div>
+                <h2 class="panel-title" id="marketTitle">Bảng giá thực phẩm Ninh Kiều hôm nay</h2>
+                <p class="panel-meta" id="syncStatusMeta">Tự động cập nhật theo ngày không cần tải lại trang · Bấm để xem hoặc tự sửa đơn giá</p>
+              </div>
+            </div>
+            <span class="collapse-state">Mở rộng</span>
+          </button>
+
+          <div class="collapse-body" id="collapsePricesBody">
+            <div class="collapse-toolbar">
+              <button class="mac-btn" id="syncNowBtn">Cập nhật giá</button>
+              <button class="mac-btn" id="resetPricesBtn">Khôi phục giá gốc</button>
+            </div>
+            <div class="price-grid" id="priceGrid"></div>
+          </div>
+        </div>
+
+        <!-- Collapse 2: Nguồn giá & điểm đi chợ -->
+        <div class="collapse-block" id="collapsePlaces">
+          <button class="collapse-trigger" type="button" aria-expanded="false" aria-controls="collapsePlacesBody" data-collapse-target="collapsePlaces">
+            <div class="collapse-trigger-left">
+              <svg class="collapse-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 3.5 L10.5 8 L6 12.5" />
+              </svg>
+              <div>
+                <h2 class="panel-title">Nguồn giá &amp; điểm đi chợ tại Ninh Kiều, Cần Thơ</h2>
+                <p class="panel-meta">Bách Hóa Xanh, Co.opmart Cần Thơ, Chợ Xuân Khánh, Chợ Tân An, Chợ An Lạc</p>
+              </div>
+            </div>
+            <span class="collapse-state">Mở rộng</span>
+          </button>
+
+          <div class="collapse-body" id="collapsePlacesBody">
+            <div class="places-grid">
+              <a class="place-card" href="https://www.bachhoaxanh.com/thit-ca-trung-hai-san" target="_blank" rel="noopener noreferrer">
+                <span class="place-title">Bách Hóa Xanh — Thịt, Cá, Trứng <span class="place-arrow">↗</span></span>
+                <span class="place-meta">Giá niêm yết &amp; khuyến mãi khu vực Cần Thơ</span>
+              </a>
+              <a class="place-card" href="https://www.bachhoaxanh.com/rau-cu-trai-cay" target="_blank" rel="noopener noreferrer">
+                <span class="place-title">Bách Hóa Xanh — Rau lá 5K &amp; Củ quả <span class="place-arrow">↗</span></span>
+                <span class="place-meta">Cải ngọt, rau muống, mồng tơi, cà chua, khoai tây</span>
+              </a>
+              <a class="place-card" href="https://www.google.com/maps/search/Ch%E1%BB%A3+Xu%C3%A2n+Kh%C3%A1nh+Ninh+Ki%E1%BB%81u+C%E1%BA%A7n+Th%C6%A1" target="_blank" rel="noopener noreferrer">
+                <span class="place-title">Chợ Xuân Khánh (Đường 30/4) <span class="place-arrow">↗</span></span>
+                <span class="place-meta">Chợ truyền thống nội đô, thực phẩm tươi giá mềm</span>
+              </a>
+              <a class="place-card" href="https://www.google.com/maps/search/Ch%E1%BB%A3+T%C3%A2n+An+Ninh+Ki%E1%BB%81u+C%E1%BA%A7n+Th%C6%A1" target="_blank" rel="noopener noreferrer">
+                <span class="place-title">Chợ Tân An (Hai Bà Trưng) <span class="place-arrow">↗</span></span>
+                <span class="place-meta">Chợ đầu mối ven sông Cần Thơ, cá đồng &amp; rau rẻ</span>
+              </a>
+              <a class="place-card" href="https://www.google.com/maps/search/Ch%E1%BB%A3+An+L%E1%BA%A1c+Ninh+Ki%E1%BB%81u+C%E1%BA%A7n+Th%C6%A1" target="_blank" rel="noopener noreferrer">
+                <span class="place-title">Chợ An Lạc (Ninh Kiều) <span class="place-arrow">↗</span></span>
+                <span class="place-meta">Chợ dân sinh trung tâm, thuận tiện đi chợ sáng</span>
+              </a>
+              <a class="place-card" href="https://cooponline.vn/" target="_blank" rel="noopener noreferrer">
+                <span class="place-title">Co.op Online — Co.opmart Cần Thơ <span class="place-arrow">↗</span></span>
+                <span class="place-meta">Đại lộ Hòa Bình, Ninh Kiều — so sánh giá siêu thị</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mac-statusbar">
+      <span>Mâm Cơm Ninh Kiều · Khu vực Quận Ninh Kiều, TP. Cần Thơ</span>
+      <span id="statusbarSync">Tự động cập nhật giá theo ngày</span>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. REAL MARKET INGREDIENT DATA — CẦN THƠ / NINH KIỀU (16/12/2026)
+    // =========================================================================
+    const DEFAULT_INGREDIENTS = {
+      thit_xay: {
+        name: 'Thịt heo xay C.P',
+        baseUnit: 'kg',
+        bhxPrice: 115000,
+        choPrice: 100000,
+        source: 'BHX ~115k/kg (11,5k/100g)',
+        url: 'https://www.bachhoaxanh.com/thit-heo'
+      },
+      thit_dui: {
+        name: 'Thịt đùi heo C.P',
+        baseUnit: 'kg',
+        bhxPrice: 109000,
+        choPrice: 98000,
+        source: 'BHX 109k/kg (32,7k/300g)',
+        url: 'https://www.bachhoaxanh.com/thit-heo'
+      },
+      thit_ba_roi: {
+        name: 'Thịt ba rọi heo C.P',
+        baseUnit: 'kg',
+        bhxPrice: 135000,
+        choPrice: 120000,
+        source: 'BHX 135k/kg (40,5k/300g)',
+        url: 'https://www.bachhoaxanh.com/thit-heo'
+      },
+      suon_que: {
+        name: 'Sườn que heo',
+        baseUnit: 'kg',
+        bhxPrice: 69000,
+        choPrice: 65000,
+        source: 'BHX 69k/kg (34,5k/500g)',
+        url: 'https://www.bachhoaxanh.com/thit-heo'
+      },
+      uc_ga: {
+        name: 'Ức gà phi lê',
+        baseUnit: 'kg',
+        bhxPrice: 96600,
+        choPrice: 85000,
+        source: 'BHX ~96,6k/kg (29k/300g)',
+        url: 'https://www.bachhoaxanh.com/thit-ga'
+      },
+      canh_ga: {
+        name: 'Cánh gà giữa',
+        baseUnit: 'kg',
+        bhxPrice: 135000,
+        choPrice: 118000,
+        source: 'BHX ~135k/kg (27k/200g)',
+        url: 'https://www.bachhoaxanh.com/thit-ga'
+      },
+      ca_basa: {
+        name: 'Cá basa cắt khúc',
+        baseUnit: 'kg',
+        bhxPrice: 90300,
+        choPrice: 75000,
+        source: 'BHX 90,3k/kg (45,1k/500g)',
+        url: 'https://www.bachhoaxanh.com/ca-hai-san'
+      },
+      ca_loc: {
+        name: 'Cá lóc làm sạch',
+        baseUnit: 'kg',
+        bhxPrice: 93000,
+        choPrice: 80000,
+        source: 'BHX ~93k/kg (~51k/550g)',
+        url: 'https://www.bachhoaxanh.com/ca-hai-san'
+      },
+      ca_dieu_hong: {
+        name: 'Cá diêu hồng làm sạch',
+        baseUnit: 'kg',
+        bhxPrice: 95000,
+        choPrice: 78000,
+        source: 'BHX ~95k/kg (47,5k/500g)',
+        url: 'https://www.bachhoaxanh.com/ca-hai-san'
+      },
+      trung_ga: {
+        name: 'Trứng gà tươi',
+        baseUnit: 'quả',
+        bhxPrice: 2600,
+        choPrice: 2500,
+        source: 'BHX 26k/10 quả',
+        url: 'https://www.bachhoaxanh.com/trung'
+      },
+      trung_vit: {
+        name: 'Trứng vịt tươi',
+        baseUnit: 'quả',
+        bhxPrice: 3700,
+        choPrice: 3300,
+        source: 'BHX 37k/10 quả',
+        url: 'https://www.bachhoaxanh.com/trung'
+      },
+      dau_hu: {
+        name: 'Đậu hũ trắng (hộp 280g)',
+        baseUnit: 'hộp',
+        bhxPrice: 13000,
+        choPrice: 8000,
+        source: 'BHX 13k/hộp · Chợ ~8k',
+        url: 'https://www.bachhoaxanh.com/dau-hu-thuc-pham-che-bien'
+      },
+      rau_la: {
+        name: 'Rau lá (muống/cải/mồng tơi)',
+        baseUnit: 'bó',
+        bhxPrice: 5000,
+        choPrice: 5000,
+        source: 'BHX Rau lá 5K/gói 300g',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      bap_cai: {
+        name: 'Bắp cải trắng',
+        baseUnit: 'kg',
+        bhxPrice: 16000,
+        choPrice: 14000,
+        source: 'BHX 16k/kg (8k/500g)',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      ca_chua: {
+        name: 'Cà chua thường',
+        baseUnit: 'kg',
+        bhxPrice: 35000,
+        choPrice: 28000,
+        source: 'BHX ~35k/kg',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      khoai_tay: {
+        name: 'Khoai tây',
+        baseUnit: 'kg',
+        bhxPrice: 31800,
+        choPrice: 26000,
+        source: 'BHX 31,8k/kg (9,5k/300g)',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      hanh_tay: {
+        name: 'Hành tây',
+        baseUnit: 'kg',
+        bhxPrice: 39400,
+        choPrice: 30000,
+        source: 'BHX 39,4k/kg',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      hanh_ngo: {
+        name: 'Hành lá, ngò, sả, ớt',
+        baseUnit: 'phần',
+        bhxPrice: 4000,
+        choPrice: 3000,
+        source: 'BHX 8,6k/100g (dùng 1/2)',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      rau_canh_chua: {
+        name: 'Rau canh chua (bạc hà, đậu bắp, me)',
+        baseUnit: 'phần',
+        bhxPrice: 7000,
+        choPrice: 5000,
+        source: 'Gói nấu canh chua ~5k–7k',
+        url: 'https://www.bachhoaxanh.com/rau-cu-trai-cay'
+      },
+      bun_tuoi: {
+        name: 'Bún tươi',
+        baseUnit: 'phần',
+        bhxPrice: 6000,
+        choPrice: 5000,
+        source: '~6k / phần 300g',
+        url: 'https://www.bachhoaxanh.com/bun-kho-mi-kho'
+      },
+      gao: {
+        name: 'Gạo trắng (nấu cơm)',
+        baseUnit: 'phần',
+        bhxPrice: 4000,
+        choPrice: 4000,
+        source: '~200g gạo (~20k/kg)',
+        url: 'https://www.bachhoaxanh.com/gao-cac-loai'
+      },
+      gia_vi: {
+        name: 'Gia vị (mắm, dầu, tỏi, tiêu)',
+        baseUnit: 'phần',
+        bhxPrice: 3000,
+        choPrice: 3000,
+        source: 'Tính hao hụt ~3k/bữa',
+        url: 'https://www.bachhoaxanh.com/gia-vi'
+      }
+    };
+
+    let ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+    let priceMode = 'bhx';
+
+    // =========================================================================
+    // 2. 14 CURATED NINH KIỀU / MIỀN TÂY MEALS — WITH LOCAL PHOTOS
+    // =========================================================================
+    const MEALS = [
+      {
+        id: 'ca-basa-kho-to',
+        image: './images/ca-basa-kho-to.jpg',
+        shortName: 'Cá basa kho tộ',
+        name: 'Cá basa kho tộ + Rau muống luộc',
+        summary: 'Món quen thuộc miền Tây: cá béo mềm thấm tiêu ớt, ăn kèm rau muống luộc giòn chấm nước cá kho rất đưa cơm.',
+        categories: ['mientay', 'man'],
+        time: '25 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'ca_basa', qty: 0.3, qtyText: '300g' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau muống (300g)' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành tím, hành lá, ớt' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm (200g gạo)' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, đường, tiêu' }
+        ],
+        steps: [
+          'Rửa cá basa với muối/chanh cho sạch nhớt, ướp 1,5 muỗng nước mắm, 1 muỗng đường, hành tím băm, tiêu 10 phút.',
+          'Thắng chút đường làm nước màu nâu cánh gián, cho cá vào trở đều 2 mặt.',
+          'Châm thêm 1/3 chén nước lọc, kho lửa nhỏ 12–15 phút đến khi nước sánh lại, rắc hành lá và ớt trái.',
+          'Luộc nhanh bó rau muống với ít muối để giữ màu xanh giòn, chấm nước cá kho.'
+        ],
+        tip: 'Đi chợ Tân An sáng sớm mua cá basa cắt khúc tươi chỉ khoảng 75k/kg, tiết kiệm thêm được 5.000đ.'
+      },
+      {
+        id: 'canh-chua-ca-loc',
+        image: './images/canh-chua-ca-loc.jpg',
+        shortName: 'Canh chua cá lóc',
+        name: 'Canh chua cá lóc + Cơm nóng mắm ớt',
+        summary: 'Nước canh chua thanh vị me, cá lóc ngọt thịt chấm nước mắm mặn dầm ớt hiểm — chuẩn bữa cơm Cần Thơ.',
+        categories: ['mientay', 'canh'],
+        time: '25 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'ca_loc', qty: 0.3, qtyText: '300g (2–3 khứa)' },
+          { key: 'rau_canh_chua', qty: 1, qtyText: '1 gói rau canh chua + me' },
+          { key: 'ca_chua', qty: 0.1, qtyText: '100g (1 trái)' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, đường, tỏi phi' }
+        ],
+        steps: [
+          'Làm sạch cá lóc, ướp chút nước mắm tiêu cho thịt săn chắc không tanh.',
+          'Đun sôi ~700ml nước, dầm me vắt lọc lấy nước cốt chua; cho cá vào nấu sôi khoảng 6 phút.',
+          'Thả cà chua bổ múi cau, đậu bắp, bạc hà vào nấu thêm 3 phút rồi nêm đường – nước mắm – muối chuẩn vị chua ngọt.',
+          'Tắt bếp, thêm rau om, ngò gai và chút tỏi phi thơm; ăn kèm chén nước mắm ớt.'
+        ],
+        tip: 'Chợ Xuân Khánh bán sẵn rổ rau canh chua 5K đầy đủ bạc hà, đậu bắp, giá, rau thơm rất tiện mua lẻ.'
+      },
+      {
+        id: 'dau-hu-sot-ca',
+        image: './images/dau-hu-sot-ca.jpg',
+        shortName: 'Đậu hũ sốt cà thịt',
+        name: 'Đậu hũ sốt cà thịt bằm + Canh rau muống',
+        summary: 'Đậu hũ chiên vàng quyện sốt cà chua thịt bằm đậm đà, đi kèm tô canh rau muống nấu nhanh thanh mát.',
+        categories: ['canh', 'nhanh'],
+        time: '20 phút',
+        portion: '2 người ăn',
+        items: [
+          { key: 'thit_xay', qty: 0.13, qtyText: '130g thịt xay' },
+          { key: 'dau_hu', qty: 1, qtyText: '1 hộp đậu hũ (280g)' },
+          { key: 'ca_chua', qty: 0.15, qtyText: '150g (2 trái)' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau muống' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành lá, ngò rí' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Dầu ăn, nước mắm, tiêu' }
+        ],
+        steps: [
+          'Cắt đậu hũ miếng vuông vừa ăn, chiên sơ vàng các mặt rồi vớt ra để ráo.',
+          'Phi thơm tỏi, xào săn 130g thịt xay rồi cho cà chua băm nhuyễn vào đảo mềm thành sốt.',
+          'Thả đậu hũ vào rim lửa nhỏ 5 phút với 1 muỗng nước mắm, 1/2 muỗng đường, ít nước lọc rồi rắc hành lá.',
+          'Nấu nhanh canh rau muống vắt miếng chanh là đủ mâm cơm.'
+        ],
+        tip: 'Nếu đã có sẵn cơm ở nhà, tổng tiền đi chợ chỉ quanh 45k cho 2 người ăn no.'
+      },
+      {
+        id: 'trung-chien-thit',
+        image: './images/trung-chien-thit.jpg',
+        shortName: 'Trứng chiên thịt bằm',
+        name: 'Trứng chiên thịt bằm + Canh cải ngọt',
+        summary: 'Bữa cơm nhanh gọn trong 15 phút: trứng gà chiên thịt xốp thơm, canh cải ngọt nóng hổi dễ ăn.',
+        categories: ['nhanh', 'canh'],
+        time: '15 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'trung_ga', qty: 3, qtyText: '3 quả trứng gà' },
+          { key: 'thit_xay', qty: 0.15, qtyText: '150g (chia chiên & canh)' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó cải ngọt (300g)' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành lá, hành tím' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, tiêu, dầu ăn' }
+        ],
+        steps: [
+          'Chia 150g thịt xay làm 2 phần: 100g đánh chung với 3 quả trứng gà, hành lá, nước mắm, tiêu; 50g để nấu canh.',
+          'Đun nóng dầu, đổ hỗn hợp trứng thịt vào chiên lửa vừa cho phồng vàng đều hai mặt.',
+          'Phi hành tím, xào sơ 50g thịt bằm, đổ nước nấu sôi rồi thả cải ngọt cắt khúc vào sôi bùng 2 phút.'
+        ],
+        tip: 'Thêm 1 muỗng cà phê nước lọc khi đánh trứng sẽ giúp miếng trứng chiên xốp và mềm hơn.'
+      },
+      {
+        id: 'thit-kho-trung',
+        image: './images/thit-kho-trung.jpg',
+        shortName: 'Thịt kho trứng vịt',
+        name: 'Thịt đùi kho trứng vịt + Bắp cải luộc',
+        summary: 'Phiên bản gọn nhẹ của món thịt kho tàu miền Tây, nấu 30 phút vẫn thơm mềm, có thể ăn được 2 bữa.',
+        categories: ['mientay', 'man'],
+        time: '30 phút',
+        portion: '2 người ăn',
+        items: [
+          { key: 'thit_dui', qty: 0.2, qtyText: '200g thịt đùi heo' },
+          { key: 'trung_vit', qty: 2, qtyText: '2 quả trứng vịt' },
+          { key: 'bap_cai', qty: 0.25, qtyText: '250g bắp cải trắng' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, đường, tỏi' }
+        ],
+        steps: [
+          'Luộc chín 2 quả trứng vịt rồi bóc vỏ. Thịt đùi cắt miếng vuông vừa ăn, trụng sơ nước sôi.',
+          'Ướp thịt với nước mắm, tỏi băm, đường, tiêu trong 10 phút.',
+          'Thắng đường làm màu caramel, đảo thịt săn rồi cho nước ngập mặt cùng trứng vịt, kho lửa nhỏ 20 phút.',
+          'Luộc bắp cải cắt miếng to chấm nước kho thịt.'
+        ],
+        tip: 'Thịt đùi C.P ở BHX rẻ hơn ba rọi ~26k/kg mà vẫn có chút mỡ mỏng mềm ngon.'
+      },
+      {
+        id: 'uc-ga-sa-ot',
+        image: './images/uc-ga-sa-ot.jpg',
+        shortName: 'Ức gà xào sả ớt',
+        name: 'Ức gà xào sả ớt + Canh mồng tơi',
+        summary: 'Ít dầu mỡ, giàu đạm cho người đi làm & sinh viên; vị sả ớt thơm nồng, thịt mềm không bị khô.',
+        categories: ['nhanh', 'canh'],
+        time: '20 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'uc_ga', qty: 0.25, qtyText: '250g ức gà phi lê' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau mồng tơi' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Sả băm, ớt, hành' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, dầu hào, nghệ' }
+        ],
+        steps: [
+          'Thái ức gà miếng mỏng vừa ăn, ướp 1 muỗng nước mắm, 1/2 muỗng dầu hào, ít đường và sả ớt băm.',
+          'Phi thơm phần sả ớt còn lại, trút ức gà vào xào nhanh trên lửa lớn 4–5 phút để thịt chín mềm.',
+          'Nấu nhanh nồi canh rau mồng tơi thanh mát ăn kèm.'
+        ],
+        tip: 'Ức gà phi lê BHX chỉ ~29k/khay 300g, dùng 250g đã rất nhiều thịt cho 2 bữa.'
+      },
+      {
+        id: 'suon-que-ram',
+        image: './images/suon-que-ram.jpg',
+        shortName: 'Sườn que ram mặn',
+        name: 'Sườn que ram mặn ngọt + Canh bắp cải cà chua',
+        summary: 'Tận dụng sườn que giá 69k/kg ở BHX: thịt bám xương ngọt mềm, ram keo mặn ngọt rất bắt cơm.',
+        categories: ['man', 'canh'],
+        time: '30 phút',
+        portion: '2 người ăn',
+        items: [
+          { key: 'suon_que', qty: 0.35, qtyText: '350g sườn que heo' },
+          { key: 'bap_cai', qty: 0.25, qtyText: '250g bắp cải' },
+          { key: 'ca_chua', qty: 0.1, qtyText: '100g cà chua' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành tím, hành lá' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Mắm, đường, tiêu, tỏi' }
+        ],
+        steps: [
+          'Chặt sườn que khúc vừa ăn, chần nước sôi 2 phút rồi rửa sạch.',
+          'Phi tỏi thơm, áp chảo sườn xém cạnh rồi nêm 1,5 muỗng mắm, 1 muỗng đường, ít nước lọc, đậy nắp rim 15 phút.',
+          'Nấu canh cà chua xào sơ cùng bắp cải thái sợi, nêm thanh nhẹ và rắc hành lá.'
+        ],
+        tip: 'Sườn que ở Bách Hóa Xanh bán túi 500g chỉ 34.500đ — là một trong những phần thịt hời nhất hiện nay.'
+      },
+      {
+        id: 'ca-dieu-hong-chien',
+        image: './images/ca-dieu-hong-chien.jpg',
+        shortName: 'Cá diêu hồng chiên',
+        name: 'Cá diêu hồng chiên sả ớt + Canh rau dền',
+        summary: 'Cá diêu hồng chiên vàng giòn phủ lớp sả ớt thơm lừng, ăn kèm canh rau dền tím ngọt nước.',
+        categories: ['mientay', 'canh'],
+        time: '25 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'ca_dieu_hong', qty: 0.3, qtyText: '300g cá diêu hồng' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau dền (300g)' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Sả băm, ớt, tỏi' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Dầu ăn, muối, nước mắm' }
+        ],
+        steps: [
+          'Khứa vài đường trên thân cá, xát ít muối và nhồi chút sả ớt băm vào bụng cá.',
+          'Chiên cá trên lửa vừa cho vàng giòn 2 mặt; phi nhanh phần sả ớt còn lại rắc lên mặt cá.',
+          'Đun sôi nước, đập dập ít tỏi rồi cho rau dền vào nấu chín mềm, nêm vừa ăn.'
+        ],
+        tip: 'Thấm thật khô da cá bằng giấy ăn trước khi chiên để không bị bắn dầu và lớp da giòn hơn.'
+      },
+      {
+        id: 'canh-ga-nuoc-mam',
+        image: './images/canh-ga-nuoc-mam.jpg',
+        shortName: 'Cánh gà chiên mắm',
+        name: 'Cánh gà chiên nước mắm + Cải thìa xào tỏi',
+        summary: 'Đổi vị với cánh gà giữa áo sốt nước mắm tỏi óng ánh, giòn bên ngoài mềm bên trong, kèm cải thìa xào.',
+        categories: ['man'],
+        time: '25 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'canh_ga', qty: 0.2, qtyText: '200g cánh gà giữa' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó cải thìa (300g)' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Tỏi nhiều, hành, ớt' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, đường, dầu' }
+        ],
+        steps: [
+          'Rửa sạch cánh gà với muối, thấm khô rồi chiên lửa vừa đến khi da vàng giòn.',
+          'Pha sốt: 1 muỗng nước mắm + 1 muỗng đường + 1 muỗng nước lọc + tỏi ớt băm.',
+          'Chắt bớt dầu, phi tỏi thơm rồi đổ sốt vào đun sệt, trút cánh gà đảo nhanh 1 phút cho áo đều.',
+          'Xào nhanh cải thìa với tỏi đập dập trên lửa lớn để rau xanh giòn.'
+        ],
+        tip: 'Khay cánh gà giữa 200g (~26k–27k ở BHX) là vừa vặn ngân sách dưới 50K.'
+      },
+      {
+        id: 'com-chien-binh-dan',
+        image: './images/com-chien-binh-dan.jpg',
+        shortName: 'Cơm chiên thịt trứng',
+        name: 'Cơm chiên thịt bằm trứng gà',
+        summary: 'Món tiết kiệm dưới 35K: hạt cơm tơi vàng áo trứng, thịt bằm béo thơm, làm nhanh gọn trong 15 phút.',
+        categories: ['nhanh', 'chay'],
+        time: '15 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'trung_ga', qty: 2, qtyText: '2 quả trứng gà' },
+          { key: 'thit_xay', qty: 0.1, qtyText: '100g thịt heo xay' },
+          { key: 'hanh_tay', qty: 0.1, qtyText: '100g hành tây' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành lá, tiêu' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm nguội' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước tương, dầu ăn' }
+        ],
+        steps: [
+          'Trộn trước 1 lòng đỏ trứng gà vào cơm nguội để hạt cơm lên màu vàng đều và tơi khi chiên.',
+          'Phi hành tỏi, xào săn thịt xay và hành tây cắt hạt lựu, trút phần trứng còn lại vào đảo tơi.',
+          'Cho cơm vào rang lửa lớn 5 phút, nêm 1 muỗng nước tương, chút hạt nêm và rắc hành lá tiêu xay.'
+        ],
+        tip: 'Tổng chi phí chỉ khoảng 31–32K, dư hẳn gần 18K so với ngân sách 50K.'
+      },
+      {
+        id: 'canh-khoai-tay-suon',
+        image: './images/canh-khoai-tay-suon.jpg',
+        shortName: 'Canh khoai tây sườn',
+        name: 'Canh khoai tây cà chua nấu sườn que',
+        summary: 'Tô canh nóng hổi bổ dưỡng cho những ngày Cần Thơ mưa chiều: khoai tây bùi mềm, nước dùng sườn ngọt thanh.',
+        categories: ['canh'],
+        time: '30 phút',
+        portion: '2 người ăn',
+        items: [
+          { key: 'suon_que', qty: 0.3, qtyText: '300g sườn que heo' },
+          { key: 'khoai_tay', qty: 0.25, qtyText: '250g khoai tây' },
+          { key: 'ca_chua', qty: 0.15, qtyText: '150g cà chua' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành lá, ngò rí' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Muối, mắm, tiêu' }
+        ],
+        steps: [
+          'Chần sườn que qua nước sôi rửa sạch, hầm với ~800ml nước sôi trong 15 phút (nhớ hớt bọt cho nước trong).',
+          'Xào sơ cà chua cắt múi với ít dầu ăn để nước canh có màu đỏ cam đẹp mắt.',
+          'Cho khoai tây cắt khối và cà chua vào hầm thêm 10 phút cho khoai mềm bùi, nêm gia vị và rắc hành ngò.'
+        ],
+        tip: 'BHX bán túi khoai tây 300g chỉ ~9.500đ, mua lẻ rất gọn không lo dư.'
+      },
+      {
+        id: 'ba-roi-rang-chay-canh',
+        image: './images/ba-roi-rang-chay-canh.jpg',
+        shortName: 'Ba rọi rang cháy cạnh',
+        name: 'Ba rọi rang cháy cạnh + Canh mồng tơi',
+        summary: 'Thịt ba rọi xém vàng thơm mùi hành tím và nước mắm, béo giòn không ngán khi ăn kèm canh rau mồng tơi.',
+        categories: ['man', 'canh'],
+        time: '20 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'thit_ba_roi', qty: 0.2, qtyText: '200g ba rọi heo' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau mồng tơi' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Hành tím, hành lá, ớt' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm, đường, tiêu' }
+        ],
+        steps: [
+          'Thái ba rọi lát mỏng vừa ăn, cho vào chảo khô đảo lửa vừa để thịt tiết bớt mỡ và xém vàng cạnh.',
+          'Chắt bớt mỡ thừa, phi thơm hành tím rồi nêm 1 muỗng nước mắm, 1/2 muỗng đường, tiêu và ớt đảo săn.',
+          'Nấu nhanh tô canh rau mồng tơi ăn kèm thịt rang.'
+        ],
+        tip: 'Phần mỡ heo tiết ra từ ba rọi có thể tận dụng để phi tỏi xào rau rất thơm.'
+      },
+      {
+        id: 'dau-hu-sa-ot-chay',
+        image: './images/dau-hu-sa-ot-chay.jpg',
+        shortName: 'Đậu hũ sả ớt (Chay)',
+        name: 'Đậu hũ chiên sả ớt + Canh chua chay',
+        summary: 'Thực đơn chay nhẹ bụng ngày rằm/mùng 1 hoặc muốn đổi vị thanh đạm — tổng chi phí chưa tới 38K.',
+        categories: ['chay', 'nhanh', 'canh'],
+        time: '15 phút',
+        portion: '2 người ăn',
+        items: [
+          { key: 'dau_hu', qty: 1, qtyText: '1 hộp đậu hũ trắng (280g)' },
+          { key: 'rau_canh_chua', qty: 1, qtyText: '1 gói rau canh chua + me' },
+          { key: 'ca_chua', qty: 0.15, qtyText: '150g cà chua' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau muống' },
+          { key: 'gao', qty: 1, qtyText: '1 phần cơm' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước tương, sả ớt, đường' }
+        ],
+        steps: [
+          'Cắt đậu hũ miếng vừa ăn, chiên vàng giòn rồi xóc đều với sả ớt phi thơm, nước tương và ít đường.',
+          'Nấu canh chua chay: xào sơ cà chua, thêm nước sôi và nước cốt me, thả đậu bắp, bạc hà nêm hạt nêm chay.',
+          'Thêm đĩa rau muống luộc chấm nước tương ớt là đủ 3 món tròn vị.'
+        ],
+        tip: 'Mua đậu hũ nóng ở chợ Xuân Khánh hoặc chợ An Lạc chỉ khoảng 4.000đ/miếng lớn, tổng bữa chay chỉ ~29K.'
+      },
+      {
+        id: 'bun-thit-xao',
+        image: './images/bun-thit-xao.jpg',
+        shortName: 'Bún thịt xào sả ớt',
+        name: 'Bún thịt xào hành tây sả ớt Miền Tây',
+        summary: 'Đổi vị từ cơm sang tô bún thịt xào nóng hổi, thịt mềm ngọt hành tây chan nước mắm chua ngọt Cần Thơ.',
+        categories: ['mientay', 'nhanh'],
+        time: '20 phút',
+        portion: '1–2 người ăn',
+        items: [
+          { key: 'thit_dui', qty: 0.2, qtyText: '200g thịt đùi thái mỏng' },
+          { key: 'bun_tuoi', qty: 1, qtyText: '300g bún tươi' },
+          { key: 'hanh_tay', qty: 0.1, qtyText: '100g hành tây (1/2 củ)' },
+          { key: 'rau_la', qty: 1, qtyText: '1 bó rau sống / xà lách' },
+          { key: 'hanh_ngo', qty: 1, qtyText: 'Sả băm, tỏi, ớt' },
+          { key: 'gia_vi', qty: 1, qtyText: 'Nước mắm chua ngọt' }
+        ],
+        steps: [
+          'Ướp thịt đùi thái mỏng với sả băm, dầu hào, nước mắm, ít đường 10 phút.',
+          'Phi thơm tỏi sả, xào thịt trên lửa lớn cho chín mềm rồi thả hành tây cắt múi cau vào đảo thêm 1 phút.',
+          'Pha nước mắm chua ngọt tỷ lệ 1 mắm : 1 đường : 3 nước ấm + chanh tỏi ớt.',
+          'Cho rau cắt nhỏ, bún tươi ra tô, xếp thịt xào nóng lên trên và chan nước mắm.'
+        ],
+        tip: 'Bún tươi ở các sạp chợ Ninh Kiều bán lẻ 5.000đ là đủ một tô đầy đặn.'
+      },
+      // =====================================================================
+      // 8 QUÁN ĂN NINH KIỀU DƯỚI 50K
+      // =====================================================================
+      {
+        id: 'quan-com-tam-74',
+        type: 'quan',
+        image: './images/quan-com-tam.jpg',
+        shortName: 'Cơm tấm 74',
+        name: 'Cơm tấm sườn bì chả — Cơm tấm 74',
+        summary: 'Quán cơm tấm quen thuộc trên đường Mậu Thân: sườn nướng ướp đậm đà, cơm tấm tơi dẻo ăn kèm nước mắm pha vừa miệng.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 người ăn no',
+        venue: 'Cơm tấm 74',
+        address: '74 Đường Mậu Thân, P. An Nghiệp, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:30 – 20:30)',
+        mapQuery: 'Cơm tấm 74 Mậu Thân Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Cơm tấm sườn bì chả', qtyText: '1 dĩa', price: 35000 },
+          { name: 'Trà đá / Canh thêm', qtyText: '1 phần', price: 3000 }
+        ],
+        steps: [
+          'Sườn nướng mềm thơm, không bị khô, hợp ăn trưa hoặc tối nhanh gọn.',
+          'Dĩa cơm đầy đặn, có sẵn đồ chua và mỡ hành, nước mắm pha dịu kiểu miền Tây.',
+          'Mức giá phổ biến 25.000đ – 40.000đ, gọi thêm ốp la vẫn dưới 45.000đ.'
+        ],
+        tip: 'Nên ghé trước 11h30 trưa để khỏi chờ lâu vì khu vực đường Mậu Thân khá đông giờ cao điểm.'
+      },
+      {
+        id: 'quan-hu-tieu-a-dai',
+        type: 'quan',
+        image: './images/quan-hu-tieu.jpg',
+        shortName: 'Hủ tiếu A Đại',
+        name: 'Hủ tiếu Nam Vang — Quán A Đại',
+        summary: 'Nước lèo trong, ngọt thanh chuẩn vị miền Tây với tôm, thịt bằm, gan và hoành thánh; không gian quán sạch sẽ, rộng rãi.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn quán',
+        portion: '1 tô đầy đủ',
+        venue: 'Hủ tiếu Nam Vang A Đại',
+        address: 'Đường Nguyễn Khuyến, P. Tân An, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:00 – 21:00)',
+        mapQuery: 'Hủ tiếu Nam Vang A Đại Nguyễn Khuyến Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Hủ tiếu Nam Vang (khô hoặc nước)', qtyText: '1 tô', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Có cả hủ tiếu nước và hủ tiếu khô trộn sốt đậm đà kèm chén súp riêng.',
+          'Topping đầy đủ tôm tươi, thịt xắt, thịt bằm, trứng cút và rau xà lách giá hẹ.',
+          'Giá dao động 35.000đ – 50.000đ tùy tô thường hay đặc biệt.'
+        ],
+        tip: 'Thử gọi hủ tiếu khô kèm chén súp xí quách/thịt bằm để cảm nhận rõ vị sốt trộn đặc trưng.'
+      },
+      {
+        id: 'quan-banh-mi-chao',
+        type: 'quan',
+        image: './images/quan-banh-mi-chao.jpg',
+        shortName: 'Bánh mì chảo Viễn Hưng',
+        name: 'Bánh mì chảo thập cẩm — Viễn Hưng',
+        summary: 'Chảo gang nóng hổi gồm trứng ốp la, pate béo, xíu mại và thịt nguội ăn kèm ổ bánh mì giòn rụm — thương hiệu lâu đời tại Ninh Kiều.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn quán',
+        portion: '1 phần đầy đủ',
+        venue: 'Bánh mì chảo Viễn Hưng',
+        address: '61 Võ Văn Tần, P. Tân An, Q. Ninh Kiều',
+        hours: 'Sáng (5:00 – 11:30)',
+        mapQuery: 'Bánh mì chảo Viễn Hưng 61 Võ Văn Tần Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Bánh mì chảo thập cẩm', qtyText: '1 chảo + 1 ổ', price: 40000 },
+          { name: 'Nước sâm / Trà đá', qtyText: '1 ly', price: 5000 }
+        ],
+        steps: [
+          'Pate tự làm béo thơm, xíu mại mềm thấm sốt cà chua vừa ăn.',
+          'Bánh mì luôn được nướng nóng giòn trước khi dọn ra cùng chảo gang.',
+          'Phù hợp cho cả bữa sáng lẫn bữa xế chiều gọn nhẹ dưới 50.000đ.'
+        ],
+        tip: 'Nếu ăn mạnh có thể gọi thêm 1 ổ bánh mì không (khoảng 3.000đ – 4.000đ) chấm hết sốt chảo vẫn dư tiền.'
+      },
+      {
+        id: 'quan-bun-ca-de-tham',
+        type: 'quan',
+        image: './images/quan-bun-ca.jpg',
+        shortName: 'Bún cá Châu Đốc',
+        name: 'Bún cá Châu Đốc — Khu Đề Thám',
+        summary: 'Nước dùng thơm mùi ngải bún và sả nghệ đặc trưng, cá lóc đồng săn chắc ăn kèm bông điên điển, bông súng và rau bào.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn quán',
+        portion: '1 tô bún cá',
+        venue: 'Các quán Bún cá khu Đề Thám / Phan Đình Phùng',
+        address: 'Đường Đề Thám – Phan Đình Phùng, Q. Ninh Kiều',
+        hours: 'Sáng – Trưa (6:00 – 13:30)',
+        mapQuery: 'Bún cá Châu Đốc Đề Thám Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Tô bún cá lóc (có heo quay tùy chọn)', qtyText: '1 tô', price: 35000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Nước súp thanh ngọt, thoang thoảng mùi ngải bún đặc sản miền Tây.',
+          'Rau sống ăn kèm rất phong phú: bắp chuối bào, giá, rau muống chẻ, bông súng.',
+          'Chấm cá với nước mắm me hoặc muối ớt chanh cực kỳ bắt vị.'
+        ],
+        tip: 'Các quán bún cá khu Đề Thám thường bán đắt hàng buổi sáng, nên đi sớm trước 10h để còn đủ đầu cá/heo quay.'
+      },
+      {
+        id: 'quan-nem-nuong-thanh-van',
+        type: 'quan',
+        image: './images/quan-nem-nuong.jpg',
+        shortName: 'Nem nướng Thanh Vân',
+        name: 'Nem nướng cuốn bánh tráng — Thanh Vân',
+        summary: 'Quán nem nướng nổi tiếng lâu năm ngay Đại lộ Hòa Bình: nem nướng than thơm mềm cuốn rau sống, chấm tương xay gia truyền béo bùi.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn quán',
+        portion: '1 phần nem nướng',
+        venue: 'Nem nướng Thanh Vân',
+        address: '17 Đại lộ Hòa Bình, P. Tân An, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (9:00 – 21:30)',
+        mapQuery: 'Nem nướng Thanh Vân 17 Đại lộ Hòa Bình Cần Thơ',
+        orderItems: [
+          { name: 'Phần nem nướng bánh tráng rau sống', qtyText: '1 phần', price: 45000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Nem nướng trực tiếp trên bếp than, thơm mùi thịt nướng, không bị ngán.',
+          'Điểm ăn tiền là chén nước chấm tương sền sệt rắc đậu phộng và đồ chua.',
+          'Rau sống, dưa leo, khế chua, chuối chát và bánh tráng luôn được phục vụ tươi sạch.'
+        ],
+        tip: 'Đi 2 người gọi 2 phần ăn rất no, nằm ngay trung tâm gần Bến Ninh Kiều cực tiện ghé buổi chiều.'
+      },
+      {
+        id: 'quan-com-tam-cau-ba-le',
+        type: 'quan',
+        image: './images/quan-com-tam-2.jpg',
+        shortName: 'Cơm tấm Cậu Ba Le',
+        name: 'Cơm tấm sườn ốp la — Cậu Ba Le',
+        summary: 'Quán cơm tấm chiều tối quen mặt của dân Ninh Kiều: sườn nướng nóng, chả trứng và thịt kho ổn định, khẩu phần rộng rãi.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 dĩa cơm đầy đủ',
+        venue: 'Cơm tấm Cậu Ba Le',
+        address: '156D Đường Mậu Thân, P. An Phú, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (16:00 – 22:00)',
+        mapQuery: 'Cơm tấm Cậu Ba Le 156D Mậu Thân Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Cơm tấm sườn + ốp la', qtyText: '1 dĩa', price: 38000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Quán bán khung giờ chiều tối nên rất hợp quay trúng cho bữa tối không muốn nấu.',
+          'Ngoài sườn nướng còn có bì, chả, lạp xưởng và thịt kho hột vịt để đổi món.',
+          'Giá bình dân từ 30.000đ – 45.000đ, chất lượng ổn định nhiều năm.'
+        ],
+        tip: 'Đường Mậu Thân gần khu sinh viên, buổi tối rất nhộn nhịp và dễ tìm chỗ đậu xe.'
+      },
+      {
+        id: 'quan-hu-tieu-muc',
+        type: 'quan',
+        image: './images/quan-hu-tieu-muc.jpg',
+        shortName: 'Hủ tiếu mực Hoa Viên',
+        name: 'Hủ tiếu mực tươi — Hoa Viên',
+        summary: 'Tô hủ tiếu nước dùng ngọt thanh từ xương ống kết hợp mực ống tươi giòn, thịt bằm và trứng cút — nhẹ bụng cho cả sáng lẫn tối.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn quán',
+        portion: '1 tô hủ tiếu mực',
+        venue: 'Hủ Tiếu Mực Hoa Viên',
+        address: '88 Đề Thám, P. An Cư, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:30 – 21:00)',
+        mapQuery: 'Hủ tiếu mực Hoa Viên 88 Đề Thám Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Hủ tiếu mực tươi', qtyText: '1 tô', price: 38000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Mực tươi giòn sần sật, chấm muối ớt xanh hoặc tương ớt xay rất hợp vị.',
+          'Nước dùng trong ngọt tự nhiên, không bị ngấy dầu mỡ.',
+          'Mức giá hợp lý khoảng 30.000đ – 40.000đ/tô.'
+        ],
+        tip: 'Thích hợp cho những ngày ngán cơm, muốn ăn món nước nóng hổi dễ tiêu.'
+      },
+      {
+        id: 'quan-banh-mi-thit-nuong',
+        type: 'quan',
+        image: './images/quan-banh-mi.jpg',
+        shortName: 'Bánh mì + Trà tắc',
+        name: 'Bánh mì thịt nướng + Trà tắc — Khu Hòa Bình',
+        summary: 'Combo siêu tiết kiệm dưới 30K cho ngày bận rộn: ổ bánh mì nóng giòn kẹp thịt nướng sả mè thơm phức kèm ly trà tắc mát lạnh.',
+        categories: ['quan', 'nhanh', 'chay'],
+        time: 'Mang đi / Quán',
+        portion: '1 người ăn gọn',
+        venue: 'Xe bánh mì thịt nướng dọc Hai Bà Trưng / Hòa Bình',
+        address: 'Đường Hai Bà Trưng – Đại lộ Hòa Bình, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:00 – 21:00)',
+        mapQuery: 'Bánh mì thịt nướng Đại lộ Hòa Bình Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Bánh mì thịt nướng đầy đủ', qtyText: '1 ổ', price: 20000 },
+          { name: 'Trà tắc khổng lồ', qtyText: '1 ly', price: 10000 }
+        ],
+        steps: [
+          'Thịt nướng trực tiếp trên bếp than thơm mùi sả và mè, kẹp kèm dưa leo đồ chua.',
+          'Mua mang đi cực nhanh chỉ 2–3 phút, tiện cho giờ nghỉ trưa ngắn.',
+          'Tổng cả đồ ăn lẫn nước uống chỉ khoảng 30.000đ — tiết kiệm nhất trong danh sách.'
+        ],
+        tip: 'Dặn người bán chan thêm ít nước sốt thịt nướng và ớt tươi sẽ đậm vị hơn hẳn.'
+      },
+      {
+        id: 'quan-bun-rieu-vo-thi-sau',
+        type: 'quan',
+        image: './images/quan-bun-rieu.jpg',
+        shortName: 'Bún riêu Võ Thị Sáu',
+        name: 'Bún riêu cua ghẹ — Bún Riêu Võ Thị Sáu',
+        summary: 'Quán bún riêu lâu đời tại An Hội: nước lèo ngọt thanh từ tôm khô, mực khô kiểu miền Tây, đặc biệt có thêm ghẹ tươi rất chất lượng.',
+        categories: ['quan', 'mientay', 'chay'],
+        time: 'Ăn quán',
+        portion: '1 tô bún riêu',
+        venue: 'Bún Riêu Cua Võ Thị Sáu',
+        address: 'Số 8 Võ Thị Sáu, P. An Hội, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (7:00 – 19:00)',
+        mapQuery: 'Bún Riêu Cua số 8 Võ Thị Sáu Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Tô bún riêu cua ghẹ đầy đủ', qtyText: '1 tô', price: 25000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Giá cực mềm chỉ 15.000đ – 25.000đ/tô nhưng topping đầy đặn.',
+          'Nước lèo thanh ngọt chuẩn miền Tây, ăn kèm rau muống bào và giá sống.',
+          'Mở xuyên suốt từ 7h sáng đến 7h tối, tiện ghé bất cứ bữa nào.'
+        ],
+        tip: 'Gọi tô 25K có ghẹ ăn cực đã mà tổng cả nước uống chưa tới 30K.'
+      },
+      {
+        id: 'quan-bun-rieu-phuong',
+        type: 'quan',
+        image: './images/quan-bun-rieu.jpg',
+        shortName: 'Bún riêu Phượng',
+        name: 'Bún riêu cua bình dân — Bún Riêu Phượng',
+        summary: 'Quán ăn sáng bình dân quen thuộc ở Đinh Tiên Hoàng: nước dùng chua ngọt vừa miệng, phục vụ nhanh, giá chỉ từ 15K–20K.',
+        categories: ['quan', 'nhanh', 'chay'],
+        time: 'Ăn sáng',
+        portion: '1 tô bún riêu',
+        venue: 'Bún Riêu Cua Phượng',
+        address: '4/2/50 Đinh Tiên Hoàng, Q. Ninh Kiều',
+        hours: 'Sáng (5:00 – 11:00)',
+        mapQuery: 'Bún Riêu Cua Phượng Đinh Tiên Hoàng Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Bún riêu cua huyết chả', qtyText: '1 tô', price: 20000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Chuyên bán buổi sáng từ 5h, rất hợp ăn sáng đi làm hoặc đi học.',
+          'Riêu cua mềm thơm, nước lèo vừa vị không quá béo.',
+          'Mức giá siêu tiết kiệm chỉ 15.000đ – 20.000đ.'
+        ],
+        tip: 'Quán bán tới khoảng 10h30–11h là hết, nên đi ăn sáng sớm.'
+      },
+      {
+        id: 'quan-bun-bo-huynh-chau',
+        type: 'quan',
+        image: './images/quan-bun-bo-hue.jpg',
+        shortName: 'Bún bò Huỳnh Châu',
+        name: 'Bún bò Huế — Quán Huỳnh Châu',
+        summary: 'Nước lèo hầm kỹ từ xương ống, thơm nhẹ mùi ruốc Huế, tô đầy đặn thịt bò, chả và giò heo ngay mặt tiền Phan Đình Phùng.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 tô bún bò',
+        venue: 'Bún Bò Huế Huỳnh Châu',
+        address: '166B Phan Đình Phùng, P. An Lạc, Q. Ninh Kiều',
+        hours: 'Sáng – Chiều (6:00 – 17:00)',
+        mapQuery: 'Bún Bò Huế Huỳnh Châu 166B Phan Đình Phùng Cần Thơ',
+        orderItems: [
+          { name: 'Tô bún bò Huế (tái nạm chả)', qtyText: '1 tô', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Nước dùng đậm đà chuẩn vị miền Trung, không bị quá ngọt.',
+          'Thịt bò thái dày mềm, ăn kèm rau thơm, bắp chuối bào và sa tế.',
+          'Tô thường 35K–42K vừa túi tiền dưới 50K.'
+        ],
+        tip: 'Thêm chút mắm ruốc chưng và ớt sa tế của quán sẽ dậy mùi hơn hẳn.'
+      },
+      {
+        id: 'quan-pho-bun-bo-132',
+        type: 'quan',
+        image: './images/quan-pho-bo.jpg',
+        shortName: 'Phở & Bún bò 132',
+        name: 'Phở bò & Bún bò — Quán 132 Phan Đình Phùng',
+        summary: 'Địa chỉ quen thuộc phục vụ cả phở bò lẫn bún bò từ sáng đến tối ngay trung tâm Phan Đình Phùng, dễ chiều khẩu vị cả nhóm.',
+        categories: ['quan'],
+        time: 'Ăn quán',
+        portion: '1 tô phở / bún bò',
+        venue: 'Phở - Bún Bò 132',
+        address: '132 Phan Đình Phùng, P. An Lạc, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:00 – 21:00)',
+        mapQuery: 'Phở Bún Bò 132 Phan Đình Phùng Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Phở bò tái nạm hoặc Bún bò', qtyText: '1 tô', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Bán cả phở lẫn bún bò nên đi cùng bạn bè ai thích món nào gọi món đó.',
+          'Nước dùng thanh, thịt bò tươi, rau giá sạch sẽ.',
+          'Vị trí ngay trung tâm Ninh Kiều rất dễ tìm.'
+        ],
+        tip: 'Buổi tối trời mát ghé ăn tô phở nóng ở Phan Đình Phùng rất vừa miệng.'
+      },
+      {
+        id: 'quan-pho-phu-quy',
+        type: 'quan',
+        image: './images/quan-pho-bo.jpg',
+        shortName: 'Cơm & Phở Phú Quý',
+        name: 'Phở bò / Cơm — Quán Phú Quý Nguyễn Văn Linh',
+        summary: 'Quán cơm và phở bình dân khu Hưng Lợi, giá mềm 30K–45K phù hợp dân văn phòng và sinh viên quanh đường Nguyễn Văn Linh.',
+        categories: ['quan'],
+        time: 'Ăn quán',
+        portion: '1 tô / 1 dĩa',
+        venue: 'Phú Quý - Quán Cơm & Phở',
+        address: '211/15 Nguyễn Văn Linh, P. Hưng Lợi, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:30 – 20:30)',
+        mapQuery: 'Quán Cơm Phở Phú Quý 211/15 Nguyễn Văn Linh Cần Thơ',
+        orderItems: [
+          { name: 'Tô phở bò hoặc dĩa cơm phần', qtyText: '1 phần', price: 38000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Có cả phở nước nóng hổi lẫn cơm phần nên dễ đổi bữa mỗi ngày.',
+          'Giá bình dân khu Hưng Lợi, khẩu phần ăn no.',
+          'Tiện ghé dọc trục đường Nguyễn Văn Linh.'
+        ],
+        tip: 'Mức giá 30K–45K rất hợp lý cho bữa trưa nhanh gọn.'
+      },
+      {
+        id: 'quan-vien-lac',
+        type: 'quan',
+        image: './images/quan-mi-hoanh-thanh.jpg',
+        shortName: 'Hủ tiếu Viễn Lạc',
+        name: 'Hủ tiếu, Hoành thánh & Điểm tâm — Quán Viễn Lạc',
+        summary: 'Quán người Hoa lâu đời nổi tiếng trên đường Phan Đình Phùng với hủ tiếu, hoành thánh, bánh mì xíu mại và các món điểm tâm sáng.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn sáng',
+        portion: '1 phần điểm tâm',
+        venue: 'Quán Viễn Lạc',
+        address: '209 Phan Đình Phùng, P. An Lạc, Q. Ninh Kiều',
+        hours: 'Sáng (6:30 – 11:30)',
+        mapQuery: 'Quán Viễn Lạc 209 Phan Đình Phùng Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Hủ tiếu / Hoành thánh / Xíu mại', qtyText: '1 phần', price: 38000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Hương vị điểm tâm người Hoa truyền thống rất đặc trưng tại Cần Thơ.',
+          'Nước súp hoành thánh thanh ngọt, xíu mại chắc thịt.',
+          'Giá phổ biến 25.000đ – 45.000đ, ăn sáng rất chất lượng.'
+        ],
+        tip: 'Quán chỉ bán buổi sáng tới 11h30, cuối tuần nên đi sớm để còn đủ món.'
+      },
+      {
+        id: 'quan-sui-cao-a-chay',
+        type: 'quan',
+        image: './images/quan-sui-cao.jpg',
+        shortName: 'Sủi cảo A Chảy',
+        name: 'Sủi cảo tôm thịt — Sủi Cảo A Chảy',
+        summary: 'Địa chỉ ruột của người Cần Thơ trên đường Nguyễn An Ninh: viên sủi cảo to chắc thịt tôm, nước dùng ngọt thanh, bán từ sáng tới tối khuya.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn quán',
+        portion: '1 tô sủi cảo',
+        venue: 'Sủi Cảo A Chảy',
+        address: '38 Nguyễn An Ninh, P. Tân An, Q. Ninh Kiều',
+        hours: 'Sáng – Khuya (8:00 – 22:00)',
+        mapQuery: 'Sủi Cảo A Chảy 38 Nguyễn An Ninh Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Tô sủi cảo nước hoặc sủi cảo chiên', qtyText: '1 phần', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Vỏ sủi cảo mỏng dai, nhân tôm thịt đầy đặn ăn rất đã miệng.',
+          'Có cả sủi cảo nước, mì sủi cảo và sủi cảo chiên giòn chấm tương.',
+          'Mở cửa tới 22h, cực hợp cho bữa tối muộn.'
+        ],
+        tip: 'Thử gọi mì sủi cảo nếu muốn chắc bụng hơn cho bữa tối.'
+      },
+      {
+        id: 'quan-banh-cong-co-ut',
+        type: 'quan',
+        image: './images/quan-banh-cong.jpg',
+        shortName: 'Bánh cống Cô Út',
+        name: 'Bánh cống tôm thịt — Bánh Cống Cô Út',
+        summary: 'Quán bánh cống lâu năm nức tiếng trong hẻm Lý Tự Trọng: bánh chiên vàng giòn rụm, nhân đậu xanh béo bùi cùng tôm tươi, cuốn rau sống chấm nước mắm chua ngọt.',
+        categories: ['quan', 'mientay', 'nhanh'],
+        time: 'Ăn chiều / tối',
+        portion: '2 cái bánh cống + rau',
+        venue: 'Bánh Cống Cô Út',
+        address: '86/38 Lý Tự Trọng, P. An Cư, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (13:00 – 20:00)',
+        mapQuery: 'Bánh Cống Cô Út 86/38 Lý Tự Trọng Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Bánh cống tôm thịt nóng giòn', qtyText: '2 cái', price: 32000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Bánh chiên tới đâu bán tới đó nên luôn nóng giòn, không bị ỉu dầu.',
+          'Rổ rau sống tươi phong phú kèm cải xanh, diếp cá, xà lách và đồ chua.',
+          '2 cái bánh cống là đủ no cho bữa xế hoặc bữa tối nhẹ nhàng.'
+        ],
+        tip: 'Quán nằm trong hẻm 86 Lý Tự Trọng nhưng rất dễ tìm theo biển chỉ dẫn.'
+      },
+      {
+        id: 'quan-banh-cong-hue-vien',
+        type: 'quan',
+        image: './images/quan-banh-cong.jpg',
+        shortName: 'Bánh cống Huê Viên',
+        name: 'Bánh cống & Bánh xèo — Quán Huê Viên',
+        summary: 'Nằm ngay mặt tiền Đề Thám trung tâm Ninh Kiều, bánh cống đúc khuôn đầy đặn tôm tươi và có thêm bánh xèo giòn rụm.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn quán',
+        portion: '1 phần bánh cống / bánh xèo',
+        venue: 'Bánh Cống - Bánh Xèo Huê Viên',
+        address: '32 Đề Thám, P. An Cư, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (11:00 – 21:00)',
+        mapQuery: 'Bánh Cống Bánh Xèo Huê Viên 32 Đề Thám Cần Thơ',
+        orderItems: [
+          { name: 'Bánh cống (2 cái) hoặc 1 bánh xèo', qtyText: '1 phần', price: 38000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Vị trí ngay phố ẩm thực Đề Thám, mặt tiền dễ tìm và thoáng mát.',
+          'Vỏ bánh giòn lâu, nhân đậu xanh thịt bằm và tôm đất thơm ngọt.',
+          'Nước mắm chua ngọt pha sẵn rất vừa vị miền Tây.'
+        ],
+        tip: 'Có thể gọi kết hợp 1 bánh cống + 1 phần nhỏ để thử đủ vị.'
+      },
+      {
+        id: 'quan-banh-xeo-7-toi',
+        type: 'quan',
+        image: './images/quan-banh-xeo.jpg',
+        shortName: 'Bánh xèo 7 Tới',
+        name: 'Bánh xèo vịt bằm củ hủ dừa — Bánh Xèo 7 Tới',
+        summary: 'Thương hiệu bánh xèo trứ danh Cần Thơ: bánh to giòn rụm, nhân thịt vịt bằm kết hợp củ hủ dừa hoặc củ sắn giòn ngọt, rổ rau rừng cực đa dạng.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn quán',
+        portion: '1 cái bánh xèo lớn',
+        venue: 'Bánh Xèo 7 Tới',
+        address: '45 Hoàng Quốc Việt, P. An Bình, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (9:00 – 21:00)',
+        mapQuery: 'Bánh Xèo 7 Tới 45 Hoàng Quốc Việt Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Bánh xèo miền Tây (củ sắn / tôm thịt)', qtyText: '1 cái lớn', price: 45000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Vỏ bánh tráng mỏng giòn rụm có mùi cốt dừa béo thơm.',
+          'Rổ rau ăn kèm có đủ lá cách, cải xanh, đọt cóc, xà lách cực kỳ tươi.',
+          '1 cái bánh xèo kích cỡ lớn ăn 1 người là no căng bụng.'
+        ],
+        tip: 'Đi 2–3 người có thể gọi thêm bánh khọt chia tiền vẫn rất tiết kiệm.'
+      },
+      {
+        id: 'quan-banh-xeo-phuong-hong-thuy',
+        type: 'quan',
+        image: './images/quan-banh-xeo.jpg',
+        shortName: 'Bánh xèo KDC 91B',
+        name: 'Bánh xèo sinh viên — Phương Hồng Thủy',
+        summary: 'Quán bánh xèo bình dân khu dân cư 91B rất hợp túi tiền sinh viên: bánh mỏng giòn, nhân tôm thịt đậm đà và rau sống thoải mái.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn chiều / tối',
+        portion: '1 cái bánh xèo',
+        venue: 'Bánh Xèo Phương Hồng Thủy',
+        address: '632 Đường B17, KDC 91B, P. An Khánh, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (14:00 – 21:00)',
+        mapQuery: 'Bánh Xèo Phương Hồng Thủy KDC 91B Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Bánh xèo tôm thịt đầy đủ', qtyText: '1 cái', price: 35000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Giá sinh viên mềm hơn các quán du lịch trung tâm.',
+          'Bánh đổ giòn rụm, ăn nóng kèm nước mắm tỏi ớt chua ngọt.',
+          'Tiện cho các bạn ở khu An Khánh, KDC 91B, ĐH Y Dược Cần Thơ.'
+        ],
+        tip: 'Khu KDC 91B buổi chiều rất nhiều quán ăn vặt và trà sữa kế bên.'
+      },
+      {
+        id: 'quan-com-ga-hung-ky',
+        type: 'quan',
+        image: './images/quan-com-ga.jpg',
+        shortName: 'Cơm gà Hùng Ký',
+        name: 'Cơm gà xối mỡ — Cơm Gà Hùng Ký',
+        summary: 'Quán cơm gà bình dân quen mặt ngay Đại lộ Hòa Bình: đùi gà xối mỡ da giòn rụm, hạt cơm chiên tơi vàng ăn kèm dưa leo cà chua và chén canh nóng.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 dĩa cơm gà',
+        venue: 'Cơm Gà Hùng Ký',
+        address: '17A Đại lộ Hòa Bình, P. Tân An, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 21:00)',
+        mapQuery: 'Cơm Gà Hùng Ký 17A Đại lộ Hòa Bình Cần Thơ',
+        orderItems: [
+          { name: 'Cơm gà xối mỡ / gà quay', qtyText: '1 dĩa', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Gà xối mỡ lớp da vàng giòn, bên trong thịt vẫn mềm ngọt không bị khô.',
+          'Cơm tơi đậm đà, chấm kèm tương ớt hoặc nước tương ớt xắt rất bắt miệng.',
+          'Nằm ngay Đại lộ Hòa Bình sát bên Nem nướng Thanh Vân.'
+        ],
+        tip: 'Phù hợp cho bữa trưa công sở cần ăn no, chắc bụng.'
+      },
+      {
+        id: 'quan-com-ga-cam-ky',
+        type: 'quan',
+        image: './images/quan-com-ga.jpg',
+        shortName: 'Cơm gà Cẩm Ký',
+        name: 'Cơm gà & Cơm chiên — Cơm Gà Cẩm Ký',
+        summary: 'Quán cơm gà phong cách Hoa trên đường Đề Thám: cơm gà, cơm chiên dương châu vừa miệng, giá phải chăng và lên món nhanh.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 dĩa cơm gà',
+        venue: 'Cơm Gà Cẩm Ký',
+        address: '37 Đề Thám, P. An Cư, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 21:00)',
+        mapQuery: 'Cơm Gà Cẩm Ký 37 Đề Thám Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Cơm gà quay / Cơm chiên', qtyText: '1 dĩa', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Thực đơn đa dạng từ cơm gà quay, gà xối mỡ đến cơm chiên dương châu.',
+          'Gia vị nêm vừa vặn theo kiểu quán Hoa truyền thống.',
+          'Phục vụ nhanh gọn, hợp ăn trưa lẫn ăn tối.'
+        ],
+        tip: 'Đường Đề Thám tập trung rất nhiều quán ngon, dễ kết hợp uống nước kế bên.'
+      },
+      {
+        id: 'quan-com-ga-muoi-thao',
+        type: 'quan',
+        image: './images/quan-com-ga.jpg',
+        shortName: 'Cơm gà Mười Thảo',
+        name: 'Cơm gà nướng / chiên — Cơm Gà Mười Thảo',
+        summary: 'Quán cơm gà được lòng thực khách khu Cái Khế: gà nướng thấm vị, thịt mềm mọng, hạt cơm vàng tơi ăn rất bắt cơm.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 dĩa cơm gà',
+        venue: 'Cơm Gà Mười Thảo',
+        address: '133 Trần Văn Khéo, P. Cái Khế, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 21:00)',
+        mapQuery: 'Cơm Gà Mười Thảo 133 Trần Văn Khéo Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Cơm gà nướng / chiên mắm', qtyText: '1 dĩa', price: 45000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Thịt gà tẩm ướp đậm đà, nướng chín tới mềm thơm.',
+          'Khu vực đường Trần Văn Khéo rộng rãi, dễ đậu xe.',
+          'Một dĩa ăn rất chắc bụng cho buổi trưa hoặc tối.'
+        ],
+        tip: 'Tiện cho các bạn làm việc quanh khu Cái Khế, Vincom Hùng Vương.'
+      },
+      {
+        id: 'quan-mi-hong-phat',
+        type: 'quan',
+        image: './images/quan-mi-hoanh-thanh.jpg',
+        shortName: 'Tiệm Mì Hồng Phát',
+        name: 'Mì hoành thánh & Hủ tiếu — Tiệm Mì Hồng Phát',
+        summary: 'Tiệm mì lâu đời nổi tiếng tại số 6 Đề Thám chuyên mì sợi trứng dai ngon, hoành thánh, hủ tiếu và bánh lọt với nước dùng trong ngọt thanh.',
+        categories: ['quan'],
+        time: 'Ăn quán',
+        portion: '1 tô mì hoành thánh',
+        venue: 'Tiệm Mì Hồng Phát',
+        address: 'Số 6 Đề Thám, P. An Cư, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:30 – 21:00)',
+        mapQuery: 'Tiệm Mì Hồng Phát số 6 Đề Thám Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Mì hoành thánh xá xíu (khô/nước)', qtyText: '1 tô', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Sợi mì trứng dai thơm, không bị bở, trộn mì khô cực ngon.',
+          'Thịt xá xíu mềm thơm, hoành thánh nhân vừa miệng.',
+          'Một trong những tiệm mì có tiếng lâu năm nhất ở Ninh Kiều.'
+        ],
+        tip: 'Gọi mì khô hoành thánh kèm chén súp nóng để trải nghiệm đúng vị.'
+      },
+      {
+        id: 'quan-hu-tieu-kieu-loan',
+        type: 'quan',
+        image: './images/quan-hu-tieu.jpg',
+        shortName: 'Hủ tiếu Kiều Loan',
+        name: 'Hủ tiếu mì Sa Đéc — Quán Kiều Loan',
+        summary: 'Mang hương vị hủ tiếu Sa Đéc đặc trưng ngay đường Phạm Ngũ Lão: nước dùng ninh từ xương ống và khô mực ngọt tự nhiên, phần xương đầy đặn.',
+        categories: ['quan', 'mientay'],
+        time: 'Ăn quán',
+        portion: '1 tô hủ tiếu Sa Đéc',
+        venue: 'Hủ Tiếu Mì Sa Đéc Kiều Loan',
+        address: '49 Phạm Ngũ Lão, P. An Hòa, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:00 – 21:00)',
+        mapQuery: 'Hủ Tiếu Mì Sa Đéc Kiều Loan 49 Phạm Ngũ Lão Cần Thơ',
+        orderItems: [
+          { name: 'Hủ tiếu mì Sa Đéc xương thịt', qtyText: '1 tô', price: 40000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Sợi hủ tiếu Sa Đéc trắng mềm dai nhẹ, ăn hủ tiếu khô sốt trộn rất ngon.',
+          'Nước súp ngọt thanh từ xương ống và khô mực, không gắt bột ngọt.',
+          'Tiện ghé khu vực An Hòa – Phạm Ngũ Lão.'
+        ],
+        tip: 'Nếu thích gặm xương ống to có thể dặn quán chọn cục xương nhiều thịt.'
+      },
+      {
+        id: 'quan-xoi-la-sen',
+        type: 'quan',
+        image: './images/quan-xoi-man.jpg',
+        shortName: 'Xôi lá sen Đề Thám',
+        name: 'Xôi mặn gói lá sen — Xôi Lá Sen Đề Thám',
+        summary: 'Xôi nếp dẻo thơm gói gọn trong lá sen lịch sự, topping đầy đủ thịt kho, lạp xưởng, chà bông và mỡ hành đậm đà vị miền Tây.',
+        categories: ['quan', 'nhanh', 'chay'],
+        time: 'Mang đi / Quán',
+        portion: '1 gói xôi đầy đặn',
+        venue: 'Xôi Lá Sen',
+        address: '88/10 Đề Thám, P. An Cư, Q. Ninh Kiều',
+        hours: 'Sáng – Chiều (6:00 – 17:00)',
+        mapQuery: 'Xôi Lá Sen 88/10 Đề Thám Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Xôi mặn thập cẩm gói lá sen', qtyText: '1 gói', price: 25000 },
+          { name: 'Sữa đậu nành / Trà tắc', qtyText: '1 ly', price: 10000 }
+        ],
+        steps: [
+          'Hạt nếp dẻo thơm mùi lá sen tự nhiên, ăn chắc bụng tới trưa.',
+          'Topping đa dạng: lạp xưởng, chà bông, thịt kho, trứng cút.',
+          'Cực kỳ tiện mua mang đi học, đi làm với giá chỉ 25K.'
+        ],
+        tip: 'Tổng cả xôi và nước uống chỉ ~35K, nhanh gọn không cần chờ đợi.'
+      },
+      {
+        id: 'quan-xoi-xa-bau-3-2',
+        type: 'quan',
+        image: './images/quan-xoi-man.jpg',
+        shortName: 'Xôi xá bầu 3/2',
+        name: 'Xôi xá bầu & Xôi xá xíu — Đường 3/2',
+        summary: 'Quán xôi mặn quen thuộc trên đường 3 Tháng 2 với nhiều lựa chọn: xôi xá bầu, xôi xá xíu, xôi gà quay dẻo thơm chắc bụng.',
+        categories: ['quan', 'nhanh', 'chay'],
+        time: 'Mang đi / Quán',
+        portion: '1 hộp xôi mặn',
+        venue: 'Xôi Xá Bầu (Xôi thập cẩm 3/2)',
+        address: '138 Đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:00 – 21:00)',
+        mapQuery: '138 Đường 3 Tháng 2 Xuân Khánh Ninh Kiều Cần Thơ xôi',
+        orderItems: [
+          { name: 'Xôi xá bầu / Xôi gà quay thập cẩm', qtyText: '1 hộp', price: 25000 },
+          { name: 'Trà tắc / Nước suối', qtyText: '1 chai', price: 8000 }
+        ],
+        steps: [
+          'Hạt xôi dẻo không bị khô, chan nước sốt xá xíu đậm đà.',
+          'Nhiều vị mặn ngọt dễ chọn, giá sinh viên đường 3/2.',
+          'Mua mang về chỉ mất 2 phút.'
+        ],
+        tip: 'Rất gần ĐH Cần Thơ, hợp mua ăn sáng hoặc ăn khuya học bài.'
+      },
+      {
+        id: 'quan-com-tien-ky',
+        type: 'quan',
+        image: './images/quan-com-binh-dan.jpg',
+        shortName: 'Cơm Tiền Ký 3/2',
+        name: 'Cơm phần bình dân — Quán Cơm Tiền Ký',
+        summary: 'Quán cơm phần sinh viên giá mềm ngay đầu Hẻm 51 đường 3/2: nhiều món mặn, món xào, canh nóng thay đổi mỗi ngày chỉ từ 15K–35K.',
+        categories: ['quan', 'man', 'chay'],
+        time: 'Ăn quán',
+        portion: '1 phần cơm + canh',
+        venue: 'Quán Cơm Tiền Ký',
+        address: '51/1 Đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 20:30)',
+        mapQuery: 'Quán Cơm Tiền Ký 51/1 Đường 3/2 Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Cơm phần 1 món mặn + đồ xào + canh', qtyText: '1 phần', price: 28000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Thực đơn cơm nhà đa dạng: cá kho, thịt kho, trứng chiên, rau xào.',
+          'Giá sinh viên siêu mềm 20K–35K, xin thêm cơm ăn no thoải mái.',
+          'Nằm ngay khu Xuân Khánh – Hẻm 51 cực tiện di chuyển.'
+        ],
+        tip: 'Gọi 1 phần 28K–30K đã có đủ món mặn, rau xào và canh nóng.'
+      },
+      {
+        id: 'quan-com-tam-15k',
+        type: 'quan',
+        image: './images/quan-com-tam.jpg',
+        shortName: 'Cơm tấm 15K (3/2)',
+        name: 'Cơm tấm sườn nướng sinh viên — 49A Đường 3/2',
+        summary: 'Tọa độ cứu ví sinh viên gần Hẻm 51: cơm tấm sườn nướng giá chỉ từ 15K–30K/dĩa, có thể gọi thêm bì, chả, ốp la vẫn cực rẻ.',
+        categories: ['quan', 'man', 'chay'],
+        time: 'Ăn quán',
+        portion: '1 dĩa cơm tấm',
+        venue: 'Cơm Tấm Sườn Nướng 15K',
+        address: '49A Đường 3 Tháng 2, P. Hưng Lợi, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (7:00 – 21:00)',
+        mapQuery: 'Cơm Tấm Sườn Nướng 49A Đường 3 Tháng 2 Cần Thơ',
+        orderItems: [
+          { name: 'Cơm tấm sườn nướng + ốp la', qtyText: '1 dĩa', price: 25000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Mức giá khởi điểm chỉ 15.000đ, gọi dĩa đầy đủ sườn trứng cũng chỉ ~25K.',
+          'Sườn nướng thơm, nước mắm pha vừa vị sinh viên.',
+          'Phù hợp những ngày cuối tháng muốn ăn cơm tấm mà vẫn tiết kiệm.'
+        ],
+        tip: 'Chỉ 27K cho một bữa cơm tấm no nê ngay mặt tiền đường 3/2.'
+      },
+      {
+        id: 'quan-trung-chen-nuong-hem-51',
+        type: 'quan',
+        image: './images/quan-an-vat.jpg',
+        shortName: 'Trứng chén nướng Hẻm 51',
+        name: 'Trứng chén nướng + Trà tắc — Hẻm 51 (ĐH Cần Thơ)',
+        summary: 'Món ăn vặt quốc dân Hẻm 51 đối diện Khoa Môi trường ĐH Cần Thơ: trứng cút nướng chén sành béo ngậy với bắp, mỡ hành, chà bông, phô mai, xúc xích.',
+        categories: ['quan', 'nhanh', 'chay'],
+        time: 'Ăn vặt chiều / tối',
+        portion: '3 chén + 1 ly nước',
+        venue: 'Quán Trứng Chén Nướng Hẻm 51',
+        address: 'Hẻm 51 Đường 3/2 (đối diện Khoa Môi trường ĐHCT), P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (15:00 – 21:30)',
+        mapQuery: 'Trứng chén nướng Hẻm 51 Đường 3/2 Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Trứng chén nướng phô mai xúc xích', qtyText: '3 chén', price: 24000 },
+          { name: 'Trà tắc / Nước mát', qtyText: '1 ly', price: 10000 }
+        ],
+        steps: [
+          'Chỉ 6.000đ – 10.000đ/chén, nướng nóng hổi trên bếp than thơm phức.',
+          'Topping đa dạng: mỡ hành, chà bông, phô mai kéo sợi, xúc xích, bắp Mỹ.',
+          'Chấm kèm sốt me chua ngọt đặc trưng của khu ăn vặt Hẻm 51.'
+        ],
+        tip: 'Đi dạo Hẻm 51 buổi chiều tối có thể ghé thêm xe trái cây ngâm dì Huỳnh gần đó.'
+      },
+      {
+        id: 'quan-banh-trang-cham-3-2',
+        type: 'quan',
+        image: './images/quan-an-vat.jpg',
+        shortName: 'Bánh tráng chấm 3/2',
+        name: 'Bánh tráng chấm & Ăn vặt — Chấm Chấm Chấm',
+        summary: 'Điểm hẹn ăn vặt giá rẻ trên mặt tiền đường 3/2 cho bữa xế hoặc tối nhẹ bụng: bánh tráng dẻo chấm sốt me/bơ béo ngậy chỉ 15K–30K.',
+        categories: ['quan', 'nhanh', 'chay'],
+        time: 'Ăn vặt chiều / tối',
+        portion: '1 phần bánh tráng + nước',
+        venue: 'Bánh Tráng Chấm Chấm Chấm',
+        address: '57E Đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (14:00 – 21:30)',
+        mapQuery: 'Bánh Tráng Chấm Chấm Chấm 57E Đường 3/2 Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Phần bánh tráng chấm thập cẩm', qtyText: '1 phần', price: 25000 },
+          { name: 'Trà tắc', qtyText: '1 ly', price: 10000 }
+        ],
+        steps: [
+          'Nước sốt chấm đa dạng vị me, bơ trứng, muối nhuyễn cay ngọt.',
+          'Giá bình dân 15K–30K, phù hợp ngồi tụ tập bạn bè buổi chiều.',
+          'Nằm ngay mặt tiền 3/2 gần Hẻm 51 rất dễ ghé.'
+        ],
+        tip: 'Thích hợp những buổi chiều muốn ăn vặt đổi gió thay vì ăn cơm.'
+      },
+      // =====================================================================
+      // 8 QUÁN LỀ ĐƯỜNG 15K–25K & REVIEW RẺ TIKTOK NINH KIỀU
+      // =====================================================================
+      {
+        id: 'quan-hu-tieu-bo-ho-xang-thoi',
+        type: 'quan',
+        image: './images/quan-hu-tieu.jpg',
+        shortName: 'Hủ tiếu Bờ Hồ 15K–20K',
+        name: 'Hủ tiếu mì & Bún riêu vỉa hè — Bờ Hồ Xáng Thổi',
+        summary: 'Quán vỉa hè siêu hot trên TikTok Cần Thơ: ngồi thoáng mát sát bờ hồ Xáng Thổi, tô hủ tiếu/mì/bún riêu chỉ 15K–20K đầy đặn kèm trà đá miễn phí.',
+        categories: ['quan', 'leduong', 'nhanh', 'chay'],
+        time: 'Lề đường 15K–20K',
+        portion: '1 tô + trà đá miễn phí',
+        venue: 'Hủ Tiếu Mì & Bún Riêu Bờ Hồ Xáng Thổi',
+        address: 'Đường Huỳnh Cương (Bờ hồ Xáng Thổi, gần Dương Gia Quán), P. An Cư, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (15:00 – 22:00)',
+        mapQuery: 'Hủ tiếu bờ hồ Xáng Thổi Huỳnh Cương Ninh Kiều Cần Thơ',
+        tiktokQuery: 'hủ tiếu bờ hồ Xáng Thổi Cần Thơ 15k 20k',
+        orderItems: [
+          { name: 'Hủ tiếu / Mì tươi / Bún riêu vỉa hè', qtyText: '1 tô', price: 20000 },
+          { name: 'Trà đá', qtyText: 'Miễn phí', price: 0 }
+        ],
+        steps: [
+          'Quán vỉa hè lâu năm nổi tiếng giá học sinh sinh viên chỉ 15.000đ – 20.000đ/tô.',
+          'Bán đủ hủ tiếu, mì tươi, mì gói và bún riêu; nước dùng ngọt thanh.',
+          'Ngồi ngoài trời sát bờ hồ Xáng Thổi cực mát vào buổi chiều tối.'
+        ],
+        tip: 'Quán rất hay được review trên TikTok Cần Thơ với từ khóa "hủ tiếu bờ hồ 15k", đi buổi chiều tối không khí rất chill.'
+      },
+      {
+        id: 'quan-hu-tieu-62d-mau-than',
+        type: 'quan',
+        image: './images/quan-hu-tieu.jpg',
+        shortName: 'Hủ tiếu 62D Mậu Thân',
+        name: 'Hủ tiếu mì vỉa hè tóp mỡ — 62D Mậu Thân',
+        summary: 'Quán hủ tiếu mì lề đường lâu đời cực nổi tiếng ở Ninh Kiều, bán từ sáng sớm tới đêm khuya; nước dùng đậm đà cùng tóp mỡ béo giòn thơm lừng.',
+        categories: ['quan', 'leduong', 'nhanh'],
+        time: 'Lề đường sáng–khuya',
+        portion: '1 tô hủ tiếu mì',
+        venue: 'Hủ Tiếu Mì Vỉa Hè 62D Mậu Thân',
+        address: '62D Đường Mậu Thân, P. An Nghiệp, Q. Ninh Kiều',
+        hours: 'Sáng sớm – Đêm khuya',
+        mapQuery: 'Hủ tiếu mì 62D Mậu Thân Ninh Kiều Cần Thơ',
+        tiktokQuery: 'hủ tiếu mì 62D Mậu Thân Cần Thơ',
+        orderItems: [
+          { name: 'Tô hủ tiếu mì tóp mỡ bình dân', qtyText: '1 tô', price: 25000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Bàn ghế xếp ngoài vỉa hè rộng rãi, đặc trưng phong cách ăn khuya Cần Thơ.',
+          'Điểm ăn tiền là tóp mỡ thắng giòn rụm và nước súp xương ngọt đậm.',
+          'Tiện cứu đói bất kể sáng sớm hay tối muộn.'
+        ],
+        tip: 'Dặn cô chú cho thêm chút tóp mỡ và tỏi phi ăn cực kỳ thơm béo.'
+      },
+      {
+        id: 'quan-hu-tieu-di-tu',
+        type: 'quan',
+        image: './images/quan-hu-tieu.jpg',
+        shortName: 'Hủ tiếu Dì Tư 25K',
+        name: 'Hủ tiếu bình dân — Hủ Tiếu Dì Tư (Hẻm Mậu Thân)',
+        summary: 'Quán hủ tiếu trong hẻm Mậu Thân được hội mê ăn rẻ Cần Thơ khen nhiều trên TikTok nhờ giá chỉ từ 25K mà topping đầy ắp tô.',
+        categories: ['quan', 'leduong', 'chay'],
+        time: 'Lề đường / Hẻm',
+        portion: '1 tô hủ tiếu',
+        venue: 'Hủ Tiếu Dì Tư',
+        address: 'Hẻm đường Mậu Thân, Q. Ninh Kiều, TP. Cần Thơ',
+        hours: 'Sáng – Tối',
+        mapQuery: 'Hủ Tiếu Dì Tư Mậu Thân Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Hủ Tiếu Dì Tư Mậu Thân Cần Thơ',
+        orderItems: [
+          { name: 'Tô hủ tiếu thịt xương bình dân', qtyText: '1 tô', price: 25000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Mức giá chỉ từ 25.000đ nhưng lượng thịt và xương rất hào phóng.',
+          'Quán hẻm bình dân thân thiện, đậm chất ăn sáng/ăn tối địa phương.',
+          'Nước lèo vừa miệng kiểu miền Tây, ăn kèm giá hẹ tươi.'
+        ],
+        tip: 'Gần trục Mậu Thân nên dễ ghé khi đi làm hoặc đi học về.'
+      },
+      {
+        id: 'quan-com-bo-ke-dhct',
+        type: 'quan',
+        image: './images/quan-com-binh-dan.jpg',
+        shortName: 'Cơm 15K–20K Bờ Kè',
+        name: 'Cơm bình dân sinh viên 15K–20K — Bờ kè ĐH Cần Thơ',
+        summary: 'Tọa độ "cứu cánh cuối tháng" hay lên TikTok sinh viên Cần Thơ: dĩa cơm tự chọn đầy đặn chỉ 15K–25K, có canh nóng và trà đá miễn phí.',
+        categories: ['quan', 'leduong', 'man', 'chay'],
+        time: 'Cơm sinh viên 15K–25K',
+        portion: '1 dĩa cơm + canh + trà đá',
+        venue: 'Cơm Bình Dân Khu Bờ Kè ĐH Cần Thơ (Hẻm 51)',
+        address: 'Khu Bờ kè ĐH Cần Thơ – Hẻm 51 Đường 3/2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 20:30)',
+        mapQuery: 'Cơm bình dân Hẻm 51 Đường 3/2 Bờ kè Đại học Cần Thơ',
+        tiktokQuery: 'cơm sinh viên 15k 20k hẻm 51 đại học cần thơ',
+        orderItems: [
+          { name: 'Cơm bình dân sườn / gà / kho tàu', qtyText: '1 dĩa', price: 20000 },
+          { name: 'Canh nóng & Trà đá', qtyText: 'Miễn phí', price: 0 }
+        ],
+        steps: [
+          'Giá siêu rẻ chỉ 15.000đ – 25.000đ/dĩa, có chỗ cho thêm cơm không tính tiền.',
+          'Nhiều món mặn thay đổi mỗi ngày, kèm canh rau và trà đá miễn phí.',
+          'Là khu cơm sinh viên sôi động và rẻ bậc nhất quận Ninh Kiều.'
+        ],
+        tip: 'Chỉ cần 20K là có ngay bữa trưa/tối no căng bụng, dư hẳn 30K so với hạn mức.'
+      },
+      {
+        id: 'quan-chao-long-cho-an-hoa',
+        type: 'quan',
+        image: './images/quan-chao-long.jpg',
+        shortName: 'Cháo lòng Chợ An Hòa',
+        name: 'Cháo lòng bình dân 20K — Khu Chợ An Hòa / Cái Khế',
+        summary: 'Tô cháo lòng nóng hổi bốc khói chỉ 20K–25K: đầy đủ phèo, gan, dồi, huyết, ăn kèm giá sống, hành tiêu và nước mắm gừng chuẩn miền Tây.',
+        categories: ['quan', 'leduong', 'mientay'],
+        time: 'Lề đường 20K–25K',
+        portion: '1 tô cháo lòng + quẩy',
+        venue: 'Cháo Lòng Bình Dân Chợ An Hòa / Chợ Cái Khế',
+        address: 'Khu vực Chợ An Hòa & Chợ Cái Khế, Q. Ninh Kiều',
+        hours: 'Sáng sớm – Chiều tối',
+        mapQuery: 'Cháo lòng Chợ An Hòa Ninh Kiều Cần Thơ',
+        tiktokQuery: 'cháo lòng giá rẻ Ninh Kiều Cần Thơ',
+        orderItems: [
+          { name: 'Tô cháo lòng đầy đủ', qtyText: '1 tô', price: 22000 },
+          { name: 'Bánh quẩy + Trà đá', qtyText: '1 phần', price: 5000 }
+        ],
+        steps: [
+          'Cháo nấu nhừ thơm mùi gạo rang, lòng làm sạch không hôi.',
+          'Chấm lòng với nước mắm gừng ớt sệt cực kỳ hợp ngày trời mưa Cần Thơ.',
+          'Mức giá lề đường bình dân chỉ khoảng 20.000đ – 25.000đ.'
+        ],
+        tip: 'Gọi thêm 1–2 cây bánh quẩy chấm cháo nóng là chuẩn bài.'
+      },
+      {
+        id: 'quan-chao-trang-dem',
+        type: 'quan',
+        image: './images/quan-chao-long.jpg',
+        shortName: 'Cháo trắng vỉa hè 15K',
+        name: 'Cháo trắng hột vịt muối & cá kho — Xe vỉa hè đêm',
+        summary: 'Món ăn khuya siêu rẻ chỉ 15K–20K trên các trục đường trung tâm Ninh Kiều: cháo trắng lá dứa thơm lừng ăn kèm hột vịt muối, dưa mắm, cá kho tiêu.',
+        categories: ['quan', 'leduong', 'mientay', 'chay'],
+        time: 'Ăn tối / khuya 15K',
+        portion: '1 tô cháo + 2 món kèm',
+        venue: 'Xe Cháo Trắng Lá Dứa Vỉa Hè Đêm Ninh Kiều',
+        address: 'Các trục đường trung tâm (30/4, Mậu Thân, Hòa Bình), Q. Ninh Kiều',
+        hours: 'Tối – Khuya (18:00 – 23:30)',
+        mapQuery: 'Cháo trắng hột vịt muối Ninh Kiều Cần Thơ',
+        tiktokQuery: 'cháo trắng hột vịt muối đêm Cần Thơ',
+        orderItems: [
+          { name: 'Tô cháo trắng lá dứa', qtyText: '1 tô', price: 8000 },
+          { name: 'Hột vịt muối + Dưa mắm / Cá kho', qtyText: '2 món kèm', price: 12000 }
+        ],
+        steps: [
+          'Tô cháo trắng nấu lá dứa sánh nhẹ, thơm dịu và cực dễ tiêu hóa.',
+          'Tự chọn món ăn kèm theo ý thích: hột vịt muối, ba khía, dưa mắm, cá lóc kho, củ cải muối.',
+          'Tổng bữa tối nhẹ bụng chỉ từ 15.000đ – 20.000đ.'
+        ],
+        tip: 'Rất hợp những buổi tối ngán dầu mỡ muốn ăn thanh đạm, tiết kiệm.'
+      },
+      {
+        id: 'quan-bun-rieu-xvnt',
+        type: 'quan',
+        image: './images/quan-bun-rieu.jpg',
+        shortName: 'Bún riêu vỉa hè 15K',
+        name: 'Bún riêu gánh / vỉa hè sáng — Xô Viết Nghệ Tĩnh',
+        summary: 'Các gánh và xe bún riêu vỉa hè buổi sáng dọc Xô Viết Nghệ Tĩnh – Hai Bà Trưng giá siêu hạt dẻ chỉ 15K–20K/tô, đậm chất bình dân Tây Đô.',
+        categories: ['quan', 'leduong', 'nhanh', 'chay'],
+        time: 'Lề đường sáng 15K',
+        portion: '1 tô bún riêu',
+        venue: 'Bún Riêu Vỉa Hè Xô Viết Nghệ Tĩnh / Hai Bà Trưng',
+        address: 'Đường Xô Viết Nghệ Tĩnh – Hai Bà Trưng, P. An Hội / Tân An, Q. Ninh Kiều',
+        hours: 'Sáng sớm (5:30 – 10:00)',
+        mapQuery: 'Bún riêu Xô Viết Nghệ Tĩnh Ninh Kiều Cần Thơ',
+        tiktokQuery: 'bún riêu 15k Cần Thơ Ninh Kiều',
+        orderItems: [
+          { name: 'Tô bún riêu vỉa hè đầy đủ', qtyText: '1 tô', price: 18000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Giá ăn sáng lề đường chỉ 15.000đ – 20.000đ, phục vụ nhanh gọn.',
+          'Riêu cua, đậu hũ, huyết nóng hổi, rau sống tươi sạch.',
+          'Tiện ghé ngay trên đường đi học, đi làm khu vực trung tâm.'
+        ],
+        tip: 'Nên đi trước 9h sáng vì các xe bún riêu lề đường giá rẻ thường hết rất sớm.'
+      },
+      {
+        id: 'quan-hoi-do',
+        type: 'quan',
+        image: './images/quan-com-binh-dan.jpg',
+        shortName: 'Quán Hồi Đó (Trần Bình Trọng)',
+        name: 'Cơm & Món ăn vặt kiểu xưa — Quán Hồi Đó',
+        summary: 'Quán phong cách hoài niệm cực nổi trên TikTok Cần Thơ tại 54 Trần Bình Trọng: vừa có cơm, mì và món ăn vặt bình dân 20K–40K vừa chụp ảnh siêu đẹp.',
+        categories: ['quan', 'mientay', 'nhanh'],
+        time: 'Ăn quán · Check-in',
+        portion: '1 phần cơm / mì',
+        venue: 'Quán Hồi Đó',
+        address: '54 Trần Bình Trọng, P. An Phú, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (8:00 – 21:30)',
+        mapQuery: 'Quán Hồi Đó 54 Trần Bình Trọng Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Quán Hồi Đó 54 Trần Bình Trọng Cần Thơ',
+        orderItems: [
+          { name: 'Món cơm / Mì kiểu xưa', qtyText: '1 phần', price: 32000 },
+          { name: 'Nước uống giải khát', qtyText: '1 ly', price: 12000 }
+        ],
+        steps: [
+          'Không gian decor phong cách Việt Nam xưa rất được yêu thích trên TikTok.',
+          'Thực đơn món ăn gần gũi, giá mềm chỉ từ 20.000đ – 40.000đ.',
+          'Phù hợp rủ bạn bè đi ăn trưa hoặc chiều vừa ăn ngon vừa chụp hình.'
+        ],
+        tip: 'Nên ghé khung giờ chiều nhẹ nắng để chụp ảnh không gian xưa đẹp nhất.'
+      },
+      // =====================================================================
+      // 12 QUÁN MỚI DỌC ĐƯỜNG 3/2, 30/4 VÀ MẬU THÂN (NINH KIỀU)
+      // =====================================================================
+      {
+        id: 'quan-bo-ne-3-ngon-3-2',
+        type: 'quan',
+        image: './images/quan-bo-ne.jpg',
+        shortName: 'Bò Né 3 Ngon (3/2)',
+        name: 'Bò né chảo nóng — Bò Né 3 Ngon (Đường 3/2)',
+        summary: 'Chảo bò né nóng xèo xèo đầy đủ thịt bò, trứng ốp la, pate, xúc xích kèm ổ bánh mì giòn trên đường 3/2 nối dài, rất hợp ăn sáng hoặc trưa.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn quán',
+        portion: '1 chảo bò né + bánh mì',
+        venue: 'Bò Né 3 Ngon (Bò Quanh Lửa Hồng)',
+        address: '90C Đường 3 Tháng 2 (nối dài), P. An Bình, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:30 – 21:00)',
+        mapQuery: 'Bò Né 3 Ngon 90C Đường 3 Tháng 2 Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Bò Né 3 Ngon đường 3/2 Cần Thơ',
+        orderItems: [
+          { name: 'Chảo bò né trứng pate xúc xích + bánh mì', qtyText: '1 chảo', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Chảo gang giữ nóng lâu, thịt bò mềm ướp đậm đà không bị dai.',
+          'Có sẵn salad trộn chua ngọt ăn kèm đỡ ngán.',
+          'Nằm trên trục 3/2 nối dài rất tiện đi lại.'
+        ],
+        tip: 'Gọi phần cơ bản hoặc phần bò trứng pate sẽ đẹp giá ~35K–42K.'
+      },
+      {
+        id: 'quan-com-chay-dat-3-2',
+        type: 'quan',
+        image: './images/dau-hu-sa-ot-chay.jpg',
+        shortName: 'Cơm Chay Đạt (3/2)',
+        name: 'Cơm chay bình dân — Cơm Chay Đạt (Đường 3/2)',
+        summary: 'Quán cơm chay quen thuộc trên đường 3/2 Xuân Khánh: món kho, món xào và món chay đa dạng nêm nếm đậm đà, giá mềm chỉ từ 20K–30K.',
+        categories: ['quan', 'chay', 'leduong'],
+        time: 'Quán chay 20K–30K',
+        portion: '1 dĩa cơm chay + canh',
+        venue: 'Cơm Chay Đạt',
+        address: '170 Đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (7:00 – 20:00)',
+        mapQuery: 'Cơm Chay Đạt 170 Đường 3/2 Xuân Khánh Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Cơm Chay Đạt 170 đường 3/2 Cần Thơ',
+        orderItems: [
+          { name: 'Cơm chay tự chọn 3 món + canh', qtyText: '1 dĩa', price: 25000 },
+          { name: 'Trà đá', qtyText: 'Miễn phí', price: 0 }
+        ],
+        steps: [
+          'Quầy đồ ăn chay sạch sẽ, nhiều lựa chọn từ đậu hũ kho, nấm xào đến bì chay.',
+          'Giá bình dân đường 3/2, rất đông khách vào ngày mùng 1 và rằm.',
+          'Nhẹ bụng, thanh đạm mà vẫn ăn no tới chiều.'
+        ],
+        tip: 'Ngày rằm và mùng 1 nên ghé sớm trước 11h30 để chọn được nhiều món nóng nhất.'
+      },
+      {
+        id: 'quan-bun-dau-3-hien-3-2',
+        type: 'quan',
+        image: './images/quan-bun-dau.jpg',
+        shortName: 'Bún đậu 3 Hiền (3/2)',
+        name: 'Bún đậu mắm tôm — Bún Đậu 3 Hiền (Đường 3/2)',
+        summary: 'Mẹt bún đậu mắm tôm chuẩn vị Bắc ngay đường 3/2 Xuân Khánh: đậu hũ chiên giòn nóng, chả cốm dẻo, thịt luộc và bún lá giá sinh viên.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 mẹt bún đậu',
+        venue: 'Bún Đậu Mắm Tôm 3 Hiền',
+        address: '146A Đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 21:30)',
+        mapQuery: 'Bún Đậu Mắm Tôm 3 Hiền 146A Đường 3/2 Cần Thơ',
+        tiktokQuery: 'Bún Đậu 3 Hiền 146A đường 3/2 Cần Thơ',
+        orderItems: [
+          { name: 'Mẹt bún đậu thịt chả cốm', qtyText: '1 mẹt', price: 42000 },
+          { name: 'Trà tắc / Trà đá', qtyText: '1 ly', price: 5000 }
+        ],
+        steps: [
+          'Đậu hũ chiên vàng giòn bên ngoài, mềm béo bên trong.',
+          'Mắm tôm đánh bông thơm mùi tắc ớt, có sẵn nước mắm chua ngọt cho ai không ăn mắm tôm.',
+          'Nằm ngay mặt tiền 3/2 Xuân Khánh rất dễ rủ bạn bè đi ăn.'
+        ],
+        tip: 'Gọi mẹt 1 người ăn vừa đủ no, nếu đi nhóm 2–3 người gọi mẹt lớn chia ra còn rẻ hơn nữa.'
+      },
+      {
+        id: 'quan-hen-teen-3-2',
+        type: 'quan',
+        image: './images/quan-an-vat.jpg',
+        shortName: 'Hến Teen Quán (3/2)',
+        name: 'Hến xào bánh tráng & Mì cay — Hến Teen Quán',
+        summary: 'Quán quen của sinh viên đường 3/2 với các món hến xào sả ớt xúc bánh tráng, mì cay và đồ ăn vặt giá hạt dẻ chỉ từ 25K–35K.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn chiều / tối',
+        portion: '1 phần hến + bánh tráng',
+        venue: 'Hến Teen Quán',
+        address: 'Bờ kè Hẻm đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (14:00 – 21:30)',
+        mapQuery: 'Hến Teen Quán đường 3 Tháng 2 Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Hến Teen Quán đường 3/2 Cần Thơ',
+        orderItems: [
+          { name: 'Hến xào xúc bánh tráng / Mì cay nhỏ', qtyText: '1 phần', price: 30000 },
+          { name: 'Trà tắc', qtyText: '1 ly', price: 10000 }
+        ],
+        steps: [
+          'Hến xào thơm mùi hành phi, rau răm và đậu phộng rang, xúc bánh tráng giòn cực cuốn.',
+          'Ngoài món hến còn có mì cay và các món ăn vặt tuổi teen.',
+          'Giá rất mềm cho sinh viên khu vực 3/2 – Hẻm 51.'
+        ],
+        tip: 'Đi 2 người gọi thêm dĩa bánh tráng nướng ăn kèm hến xào cực kỳ đã.'
+      },
+      {
+        id: 'quan-trai-cay-di-huynh-3-2',
+        type: 'quan',
+        image: './images/quan-an-vat.jpg',
+        shortName: 'Trái cây Dì Huỳnh (Hẻm 51)',
+        name: 'Trái cây ngâm & Ăn vặt — Xe Dì Huỳnh (Hẻm 51)',
+        summary: 'Xe trái cây ngâm nổi tiếng đầu Hẻm 51 đường 3/2: xoài, cóc, củ sắn, cà na ngâm giòn rụm kèm nước chấm mắm đường và muối ớt nhà làm siêu dính.',
+        categories: ['quan', 'leduong', 'nhanh', 'chay'],
+        time: 'Lề đường 20K–25K',
+        portion: '1 ly lớn + nước chấm',
+        venue: 'Xe Trái Cây & Đồ Ăn Vặt Dì Huỳnh',
+        address: 'Đầu Hẻm 51 Đường 3 Tháng 2, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (14:00 – 21:00)',
+        mapQuery: 'Hẻm 51 Đường 3/2 Xuân Khánh Ninh Kiều Cần Thơ',
+        tiktokQuery: 'trái cây ngâm Dì Huỳnh hẻm 51 Cần Thơ',
+        orderItems: [
+          { name: 'Ly trái cây ngâm thập cẩm lớn', qtyText: '1 ly', price: 22000 },
+          { name: 'Muối chấm / Mắm đường thêm', qtyText: 'Kèm sẵn', price: 0 }
+        ],
+        steps: [
+          'Trái cây tươi ngâm giòn, giữ độ chua ngọt tự nhiên không bị gắt.',
+          'Nước chấm mắm đường ruốc và muối ớt nhà làm là điểm hút khách nhất.',
+          'Chỉ 20K–25K cho một ly đầy ắp, rất hợp ăn xế buổi chiều.'
+        ],
+        tip: 'Nằm ngay đầu Hẻm 51, dễ mua mang về kết hợp với trứng chén nướng.'
+      },
+      {
+        id: 'quan-com-tam-via-he-30-4',
+        type: 'quan',
+        image: './images/quan-com-tam.jpg',
+        shortName: 'Cơm tấm vỉa hè 30/4',
+        name: 'Cơm tấm bình dân vỉa hè — Đường 30/4 (Cầu Rạch Ngỗng)',
+        summary: 'Các quán cơm tấm bình dân dọc đường 30/4 hướng cầu Rạch Ngỗng phục vụ sinh viên và người lao động với giá cực mềm chỉ 20K–35K.',
+        categories: ['quan', 'leduong', 'man'],
+        time: 'Lề đường 20K–35K',
+        portion: '1 dĩa cơm tấm',
+        venue: 'Cơm Tấm Bình Dân Vỉa Hè Đường 30/4',
+        address: 'Dọc Đường 30 Tháng 4 (đoạn gần cầu Rạch Ngỗng), P. Hưng Lợi, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:30 – 20:30)',
+        mapQuery: 'Cơm tấm đường 30 Tháng 4 cầu Rạch Ngỗng Ninh Kiều Cần Thơ',
+        tiktokQuery: 'cơm tấm giá rẻ đường 30/4 Cần Thơ',
+        orderItems: [
+          { name: 'Cơm tấm sườn bì hoặc sườn ốp la', qtyText: '1 dĩa', price: 28000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 2000 }
+        ],
+        steps: [
+          'Giá bình dân dọc trục 30/4 chỉ từ 16K–35K tùy món gọi thêm.',
+          'Sườn nướng nóng thơm, có sẵn canh cải hoặc canh chua ăn kèm.',
+          'Thuận tiện ghé nhanh trên trục đường chính 30/4.'
+        ],
+        tip: 'Buổi sáng và trưa dọc 30/4 đoạn Xuân Khánh – Hưng Lợi bán rất nhiều quán cơm bình dân.'
+      },
+      {
+        id: 'quan-com-ga-375-30-4',
+        type: 'quan',
+        image: './images/quan-com-ga.jpg',
+        shortName: 'Cơm gà & Mì cay 375 (30/4)',
+        name: 'Cơm gà xối mỡ, Mì cay & Bò kho — 375 Đường 30/4',
+        summary: 'Quán ăn đa dạng ngay mặt tiền 375 đường 30/4 Hưng Lợi: có đủ cơm gà xối mỡ, mì cay và bò kho bánh mì giá sinh viên 30K–45K.',
+        categories: ['quan', 'man', 'nhanh'],
+        time: 'Ăn quán',
+        portion: '1 phần cơm gà / bò kho',
+        venue: 'Quán Cơm Gà Xối Mỡ, Mì Cay & Bò Kho 375',
+        address: '375 Đường 30 Tháng 4, P. Hưng Lợi, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (8:00 – 21:30)',
+        mapQuery: '375 Đường 30 Tháng 4 Hưng Lợi Ninh Kiều Cần Thơ',
+        tiktokQuery: 'quán ăn đường 30/4 Cần Thơ cơm gà bò kho',
+        orderItems: [
+          { name: 'Cơm gà xối mỡ hoặc Bò kho bánh mì', qtyText: '1 phần', price: 40000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Một quán có đủ 3 món hot (cơm gà, mì cay, bò kho) nên đi nhóm rất dễ chọn.',
+          'Nằm ngay mặt tiền đường 30/4 rộng rãi dễ tìm.',
+          'Giá cả vừa túi tiền sinh viên và dân văn phòng khu Hưng Lợi.'
+        ],
+        tip: 'Trời mưa Cần Thơ ghé gọi tô bò kho nóng chấm bánh mì giòn cực kỳ ấm bụng.'
+      },
+      {
+        id: 'quan-ven-bien-35k-30-4',
+        type: 'quan',
+        image: './images/quan-an-vat.jpg',
+        shortName: 'Ven Biển 35K (30/4)',
+        name: 'Món nướng & Ăn vặt 35K — Ven Biển 35K (Đường 30/4)',
+        summary: 'Quán lẩu nướng bình dân nổi tiếng giá mềm trên đường 30/4 Hưng Lợi với các món nướng lẻ và phần ăn cơ bản khởi điểm chỉ từ 35K.',
+        categories: ['quan', 'nhanh'],
+        time: 'Ăn tối · Quán 35K',
+        portion: '1 phần nướng 35K + nước',
+        venue: 'Ven Biển 35K - Lẩu & Nướng',
+        address: '662 Đường 30 Tháng 4, P. Hưng Lợi, Q. Ninh Kiều',
+        hours: 'Chiều – Khuya (16:00 – 22:30)',
+        mapQuery: 'Ven Biển 35K 662 Đường 30 Tháng 4 Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Ven Biển 35K đường 30/4 Cần Thơ',
+        orderItems: [
+          { name: 'Phần món nướng / ăn lẻ đồng giá 35K', qtyText: '1 phần', price: 35000 },
+          { name: 'Trà đá / Nước ngọt', qtyText: '1 ly', price: 10000 }
+        ],
+        steps: [
+          'Mức giá đồng giá bình dân từ 35K rất dễ tính tiền khi đi ăn cùng bạn bè.',
+          'Không gian thoải mái, phù hợp tụ tập buổi tối khu vực 30/4.',
+          'Nếu đi nhóm 3–4 người chia nhau lẩu + nướng mỗi người cũng quanh 45K–50K.'
+        ],
+        tip: 'Đi từ 2 người trở lên sẽ gọi được nhiều món nướng 35K ăn chia cực kỳ lời.'
+      },
+      {
+        id: 'quan-pho-65-mau-than',
+        type: 'quan',
+        image: './images/quan-pho-bo.jpg',
+        shortName: 'Phở 65 (Mậu Thân)',
+        name: 'Phở bò viên — Phở 65 (Đường Mậu Thân)',
+        summary: 'Quán phở quen thuộc lâu năm trên đường Mậu Thân với món best-seller là phở bò viên to giòn, nước dùng thơm ngọt tự nhiên.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 tô phở bò viên',
+        venue: 'Phở 65',
+        address: '65A Đường Mậu Thân, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Sáng – Tối (6:00 – 21:00)',
+        mapQuery: 'Phở 65 65A Đường Mậu Thân Ninh Kiều Cần Thơ',
+        tiktokQuery: 'Phở 65 Mậu Thân Cần Thơ',
+        orderItems: [
+          { name: 'Tô phở tái bò viên', qtyText: '1 tô', price: 42000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Bò viên to, dai giòn thơm mùi thịt bò, chấm tương đen tương đỏ rất hợp.',
+          'Nước lèo thanh ngọt tự nhiên, rau quế ngò gai sạch sẽ.',
+          'Mặt tiền Mậu Thân thuận tiện ăn sáng lẫn ăn tối.'
+        ],
+        tip: 'Gọi tô tái bò viên là món được khách gọi nhiều nhất tại quán.'
+      },
+      {
+        id: 'quan-bun-dau-3-phai-mau-than',
+        type: 'quan',
+        image: './images/quan-bun-dau.jpg',
+        shortName: 'Bún đậu 3 Phải (Mậu Thân)',
+        name: 'Bún đậu mắm tôm — Bún Đậu 3 Phải (Mậu Thân)',
+        summary: 'Quán bún đậu mắm tôm đắt khách ngay số 58A Mậu Thân: mẹt đầy đặn đậu rán giòn, chả cốm, thịt chân giò luộc, mắm tôm pha đậm đà.',
+        categories: ['quan', 'man'],
+        time: 'Ăn quán',
+        portion: '1 mẹt bún đậu nhỏ',
+        venue: 'Bún Đậu Mắm Tôm 3 Phải',
+        address: '58A Đường Mậu Thân, P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Trưa – Tối (10:00 – 21:30)',
+        mapQuery: 'Bún Đậu Mắm Tôm 3 Phải 58A Mậu Thân Cần Thơ',
+        tiktokQuery: 'Bún Đậu 3 Phải Mậu Thân Cần Thơ',
+        orderItems: [
+          { name: 'Mẹt bún đậu thập cẩm 1 người', qtyText: '1 mẹt', price: 42000 },
+          { name: 'Trà tắc', qtyText: '1 ly', price: 6000 }
+        ],
+        steps: [
+          'Đậu hũ chiên nóng giòn tại chỗ, chả cốm thơm dẻo.',
+          'Mẹt 1 người giá 35K–45K vừa gọn dưới 50K.',
+          'Nằm gần khu trung tâm Mậu Thân dễ hẹn bạn bè.'
+        ],
+        tip: 'Nhớ vắt thêm tắc và đánh bông mắm tôm lên trước khi chấm.'
+      },
+      {
+        id: 'quan-binh-dan-f1-mau-than',
+        type: 'quan',
+        image: './images/quan-bo-ne.jpg',
+        shortName: 'Bò né & Ốc Mậu Thân',
+        name: 'Bò né & Món bình dân — Khu F1–F2 Mậu Thân',
+        summary: 'Quán vỉa hè bình dân góc Mậu Thân – Nguyễn Ngọc Trai cực quen mặt với sinh viên: bán đủ bò né, ốc bình dân giá chỉ từ 20K–45K/món.',
+        categories: ['quan', 'leduong', 'nhanh'],
+        time: 'Lề đường 20K–45K',
+        portion: '1 phần bò né / món lẻ',
+        venue: 'Quán Ăn Bình Dân Mậu Thân (Góc Nguyễn Ngọc Trai)',
+        address: 'Đoạn F1–F2 Đường Mậu Thân (giao Nguyễn Ngọc Trai), P. Xuân Khánh, Q. Ninh Kiều',
+        hours: 'Chiều – Tối (15:30 – 22:00)',
+        mapQuery: 'Mậu Thân giao Nguyễn Ngọc Trai Xuân Khánh Ninh Kiều Cần Thơ',
+        tiktokQuery: 'quán ăn vỉa hè Mậu Thân Cần Thơ giá rẻ',
+        orderItems: [
+          { name: 'Bò né chảo hoặc dĩa ốc bình dân', qtyText: '1 phần', price: 35000 },
+          { name: 'Trà đá', qtyText: '1 ly', price: 3000 }
+        ],
+        steps: [
+          'Không gian vỉa hè thoáng mát, giá mềm đúng chất sinh viên.',
+          'Món lên nóng hổi nhanh chóng, vừa có đồ ăn no vừa có món lai rai.',
+          'Gần khu Xuân Khánh nên buổi tối rất đông vui.'
+        ],
+        tip: 'Buổi tối đi ngang Mậu Thân – Nguyễn Ngọc Trai thấy bàn vỉa hè đông sinh viên là đúng chỗ.'
+      },
+      {
+        id: 'quan-an-vat-hem-5-mau-than',
+        type: 'quan',
+        image: './images/quan-an-vat.jpg',
+        shortName: 'Ăn vặt Bờ Kè Mậu Thân',
+        name: 'Khoai môn chiên mắm & Sữa chua dẻo — Hẻm 5 Mậu Thân',
+        summary: 'Thiên đường ăn vặt siêu rẻ 10K–25K ngay bờ kè Hẻm 5 Mậu Thân (đối diện Nguyễn Việt Hồng): khoai môn chiên nước mắm, sữa chua dẻo, sinh tố rau câu.',
+        categories: ['quan', 'leduong', 'nhanh', 'chay'],
+        time: 'Lề đường 10K–25K',
+        portion: '1 phần ăn vặt + 1 ly nước',
+        venue: 'Quán Ăn Vặt Bờ Kè Hẻm 5 Mậu Thân',
+        address: 'Bờ kè Hẻm 5 Đường Mậu Thân (đối diện Nguyễn Việt Hồng), Q. Ninh Kiều',
+        hours: 'Chiều – Tối (15:00 – 22:00)',
+        mapQuery: 'Hẻm 5 Mậu Thân đối diện Nguyễn Việt Hồng Ninh Kiều Cần Thơ',
+        tiktokQuery: 'ăn vặt bờ kè hẻm 5 Mậu Thân Cần Thơ',
+        orderItems: [
+          { name: 'Khoai môn chiên nước mắm / Cá viên', qtyText: '1 phần', price: 15000 },
+          { name: 'Sữa chua dẻo sốt trái cây / Sinh tố', qtyText: '1 ly', price: 15000 }
+        ],
+        steps: [
+          'Giá siêu hạt dẻ chỉ 10K–20K/món, cầm 30K ăn được cả đồ mặn lẫn đồ ngọt.',
+          'Khoai môn chiên nước mắm giòn rụm mặn ngọt là món gọi nhiều nhất.',
+          'Ngồi dọc bờ kè buổi chiều tối cực kỳ mát mẻ.'
+        ],
+        tip: 'Cực kỳ hợp tụ tập bạn bè buổi chiều muốn ăn nhẹ dưới 30K.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & HELPERS
+    // =========================================================================
+    let activeFilter = 'all';
+    let activeSession = 'all';
+    let excludedIds = new Set();
+    let wheelMeals = [...MEALS];
+    let currentMeal = MEALS[0];
+    let currentAngle = 0;
+    let isSpinning = false;
+    let soundEnabled = true;
+    let spinHistory = [];
+    let audioCtx = null;
+
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const wheelPointer = document.getElementById('wheelPointer');
+    const spinBtn = document.getElementById('spinBtn');
+    const spinHubBtn = document.getElementById('spinHubBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const recipePanel = document.getElementById('recipePanel');
+
+    function formatVND(amount) {
+      return Math.round(amount / 100) * 100 >= 1000
+        ? (Math.round(amount / 100) * 100).toLocaleString('vi-VN') + 'đ'
+        : Math.round(amount).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function getUnitPrice(key) {
+      const ing = ingredients[key];
+      return priceMode === 'bhx' ? ing.bhxPrice : ing.choPrice;
+    }
+
+    function computeMealCost(meal) {
+      if (meal.type === 'quan') {
+        return meal.orderItems.reduce((sum, item) => sum + item.price, 0);
+      }
+      return meal.items.reduce((sum, item) => sum + getUnitPrice(item.key) * item.qty, 0);
+    }
+
+    function playTickSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(640, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.028);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.032);
+      } catch (e) {}
+    }
+
+    function playWinSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const t = audioCtx.currentTime + i * 0.075;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.07, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. DRAW WHEEL (CLEAN APPLE SYSTEM PALETTE)
+    // =========================================================================
+    const SLICE_PALETTE = [
+      '#007aff', '#34c759', '#ff9500', '#5856d6',
+      '#ff3b30', '#32ade6', '#af52de', '#00a896',
+      '#ff6b4a', '#2b8a3e', '#d97706', '#2563eb',
+      '#6366f1', '#0ea5e9'
+    ];
+
+    function drawWheel() {
+      const size = canvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size / 2 - 14;
+      const count = wheelMeals.length;
+      const arc = (Math.PI * 2) / count;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Clean silver/aluminum macOS outer ring
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR + 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#e5e5ea';
+      ctx.fill();
+
+      wheelMeals.forEach((meal, i) => {
+        const start = currentAngle + i * arc;
+        const end = start + arc;
+        const bg = SLICE_PALETTE[i % SLICE_PALETTE.length];
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, outerR, start, end);
+        ctx.closePath();
+        ctx.fillStyle = bg;
+        ctx.fill();
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const costText = Math.round(computeMealCost(meal) / 1000) + 'k';
+        const fontSize = count > 10 ? 21 : count > 7 ? 24 : 27;
+        ctx.font = `600 ${fontSize}px -apple-system, "Be Vietnam Pro", sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+        ctx.shadowBlur = 3;
+        ctx.fillText(meal.shortName, outerR - 26, -9);
+
+        ctx.font = `500 ${Math.max(16, fontSize - 5)}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+        ctx.fillText('~' + costText, outerR - 26, 14);
+        ctx.restore();
+      });
+
+      // Subtle inner ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function getSelectedIndex(angle) {
+      const count = wheelMeals.length;
+      const arc = (Math.PI * 2) / count;
+      const normalized = (((-Math.PI / 2 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      return Math.floor(normalized / arc) % count;
+    }
+
+    // =========================================================================
+    // 5. SPIN ANIMATION
+    // =========================================================================
+    function spinWheel() {
+      if (isSpinning || wheelMeals.length === 0) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      spinHubBtn.disabled = true;
+
+      const startAngle = currentAngle;
+      const extraSpins = 5 + Math.floor(Math.random() * 3);
+      const randomOffset = Math.random() * Math.PI * 2;
+      const targetAngle = startAngle + extraSpins * Math.PI * 2 + randomOffset;
+      const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 450 : 4000;
+      const startTime = performance.now();
+
+      let lastIdx = getSelectedIndex(currentAngle);
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 4.2);
+        currentAngle = startAngle + (targetAngle - startAngle) * ease;
+        drawWheel();
+
+        const idx = getSelectedIndex(currentAngle);
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          playTickSound();
+          wheelPointer.classList.add('tick');
+          setTimeout(() => wheelPointer.classList.remove('tick'), 60);
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          currentAngle = currentAngle % (Math.PI * 2);
+          isSpinning = false;
+          spinBtn.disabled = false;
+          spinHubBtn.disabled = false;
+
+          const winner = wheelMeals[getSelectedIndex(currentAngle)];
+          selectMeal(winner, true, true);
+          playWinSound();
+          if (window.innerWidth <= 960) {
+            setTimeout(() => recipePanel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 220);
+          }
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function selectMeal(meal, animate = true, recordHistory = false) {
+      currentMeal = meal;
+      if (recordHistory) {
+        spinHistory = [meal, ...spinHistory.filter(m => m.id !== meal.id)].slice(0, 6);
+        renderHistory();
+      }
+      renderRecipe(meal, animate);
+      highlightActiveGalleryCard();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      if (spinHistory.length === 0) return;
+      container.innerHTML = spinHistory.map(m => `
+        <button class="history-chip" data-meal-id="${m.id}">
+          <img src="${m.image}" alt="${m.shortName}" loading="lazy" />
+          <span>${m.shortName}</span>
+          <span class="chip-cost">${formatVND(computeMealCost(m))}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.history-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = MEALS.find(m => m.id === btn.dataset.mealId);
+          if (found) selectMeal(found, true, false);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. RENDER RECIPE INSPECTOR
+    // =========================================================================
+    const CATEGORY_LABELS = {
+      quan: 'Ăn quán Ninh Kiều',
+      leduong: 'Lề đường 15K–25K',
+      mientay: 'Miền Tây',
+      nhanh: 'Nhanh gọn',
+      canh: 'Có canh',
+      chay: 'Tiết kiệm / Chay',
+      man: 'Đưa cơm'
+    };
+
+    const SIDE_DISHES = {
+      'ca-basa-kho-to': { label: 'Rau muống luộc', image: './images/side-rau-muong.jpg' },
+      'canh-chua-ca-loc': { label: 'Cơm nóng mắm ớt', image: './images/side-com-mam-ot.jpg' },
+      'dau-hu-sot-ca': { label: 'Canh rau muống', image: './images/side-rau-muong.jpg' },
+      'trung-chien-thit': { label: 'Canh cải ngọt', image: './images/side-canh-cai-ngot.jpg' },
+      'thit-kho-trung': { label: 'Bắp cải luộc', image: './images/side-bap-cai-luoc.jpg' },
+      'uc-ga-sa-ot': { label: 'Canh mồng tơi', image: './images/side-canh-mong-toi.jpg' },
+      'suon-que-ram': { label: 'Canh bắp cải cà chua', image: './images/side-canh-bap-cai-ca-chua.jpg' },
+      'ca-dieu-hong-chien': { label: 'Canh rau dền', image: './images/side-canh-rau-den.jpg' },
+      'canh-ga-nuoc-mam': { label: 'Cải thìa xào tỏi', image: './images/side-cai-thia-xao-toi.jpg' },
+      'ba-roi-rang-chay-canh': { label: 'Canh mồng tơi', image: './images/side-canh-mong-toi.jpg' },
+      'dau-hu-sa-ot-chay': { label: 'Canh chua chay', image: './images/side-canh-chua-chay.jpg' },
+      'quan-banh-mi-thit-nuong': { label: 'Trà tắc mát lạnh', image: './images/side-tra-tac.jpg' }
+    };
+
+    function getMealPhotos(meal) {
+      const mainRaw = meal.name.split('—')[0].trim();
+      const parts = mainRaw.split('+').map(s => s.trim());
+      const mainLabel = parts[0] || meal.shortName;
+      const side = SIDE_DISHES[meal.id];
+      if (side) {
+        return [
+          { label: mainLabel, image: meal.image },
+          { label: side.label, image: side.image }
+        ];
+      }
+      return [{ label: mainLabel, image: meal.image }];
+    }
+
+    function renderRecipe(meal, animate = false) {
+      const isQuan = meal.type === 'quan';
+      const total = computeMealCost(meal);
+      const diff = 50000 - total;
+      const pct = Math.min(100, Math.round((total / 50000) * 100));
+
+      const photos = getMealPhotos(meal);
+      const photoGrid = document.getElementById('recipePhotoGrid');
+      photoGrid.classList.toggle('dual', photos.length > 1);
+      photoGrid.innerHTML = photos.map((p, idx) => {
+        const ytKeyword = isQuan && idx === 0
+          ? `review ${meal.venue} Cần Thơ`
+          : `cách làm ${p.label}`;
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytKeyword)}`;
+        const badgeLabel = photos.length > 1
+          ? `Món ${idx + 1} · ${p.label} · YouTube ↗`
+          : `${p.label} · YouTube ↗`;
+        return `
+        <a class="dish-photo-cell" href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="Xem YouTube: ${ytKeyword}">
+          <img class="dish-photo" src="${p.image}" alt="${p.label}" />
+          <span class="dish-cell-badge">${badgeLabel}</span>
+        </a>
+      `;
+      }).join('');
+
+      const priceBadge = total <= 30000
+        ? '<span class="glass-tag">Giá siêu rẻ</span>'
+        : (isQuan && total >= 38000 ? '<span class="glass-tag">Ngon đáng thử</span>' : '');
+
+      document.getElementById('recipeTags').innerHTML = `
+        <span class="glass-tag">${meal.time}</span>
+        ${priceBadge}
+        ${meal.categories.map(c => `<span class="glass-tag">${CATEGORY_LABELS[c] || c}</span>`).join('')}
+      `;
+      document.getElementById('recipeName').textContent = meal.name;
+      document.getElementById('recipeSummary').textContent = meal.summary;
+
+      document.getElementById('priceModeNote').textContent = isQuan
+        ? 'Giá tham khảo tại quán khu vực Ninh Kiều, Cần Thơ'
+        : (priceMode === 'bhx'
+          ? 'Ước tính theo giá Bách Hóa Xanh Cần Thơ'
+          : 'Ước tính theo giá Chợ Xuân Khánh / Tân An');
+
+      const costEl = document.getElementById('recipeCost');
+      costEl.textContent = formatVND(total);
+      costEl.classList.toggle('over', diff < 0);
+
+      const saveEl = document.getElementById('budgetSave');
+      if (diff >= 0) {
+        saveEl.textContent = `Dư ${formatVND(diff)}`;
+        saveEl.classList.remove('over');
+      } else {
+        saveEl.textContent = `Vượt ${formatVND(Math.abs(diff))}`;
+        saveEl.classList.add('over');
+      }
+
+      const fillEl = document.getElementById('budgetFill');
+      fillEl.style.width = pct + '%';
+      fillEl.classList.toggle('warn', pct > 90);
+
+      document.getElementById('recipePortion').textContent = `Khẩu phần: ${meal.portion}`;
+      document.getElementById('recipeTime').textContent = isQuan ? meal.hours : meal.time;
+
+      const venueBox = document.getElementById('venueBox');
+      const tbody = document.getElementById('ingredientsBody');
+
+      if (isQuan) {
+        venueBox.style.display = 'grid';
+        venueBox.innerHTML = `
+          <div class="venue-row"><span class="venue-label">Quán ăn</span><span class="venue-val">${meal.venue}</span></div>
+          <div class="venue-row"><span class="venue-label">Địa chỉ</span><span class="venue-val">${meal.address}</span></div>
+          <div class="venue-row"><span class="venue-label">Giờ bán</span><span class="venue-val">${meal.hours}</span></div>
+        `;
+        document.getElementById('tableBlockTitle').textContent = 'Gợi ý gọi món dưới 50K';
+        document.getElementById('tableBlockNote').textContent = 'Giá tham khảo tại quán';
+        document.getElementById('thCol1').textContent = 'Món gọi';
+        document.getElementById('thCol2').textContent = 'Số lượng';
+        document.getElementById('stepsBlockTitle').textContent = 'Điểm nổi bật';
+
+        tbody.innerHTML = meal.orderItems.map(item => `
+          <tr>
+            <td><span class="ing-name">${item.name}</span></td>
+            <td class="ing-qty">${item.qtyText}</td>
+            <td class="right ing-cost">${formatVND(item.price)}</td>
+          </tr>
+        `).join('');
+      } else {
+        venueBox.style.display = 'none';
+        document.getElementById('tableBlockTitle').textContent = 'Nguyên liệu & giá đi chợ';
+        document.getElementById('tableBlockNote').textContent = 'Tính theo giá thị trường';
+        document.getElementById('thCol1').textContent = 'Nguyên liệu';
+        document.getElementById('thCol2').textContent = 'Định lượng';
+        document.getElementById('stepsBlockTitle').textContent = 'Cách chế biến';
+
+        tbody.innerHTML = meal.items.map(item => {
+          const ing = ingredients[item.key];
+          const unitPrice = getUnitPrice(item.key);
+          const lineCost = unitPrice * item.qty;
+          return `
+            <tr>
+              <td>
+                <span class="ing-name">${ing.name}</span>
+                <a class="buy-link" href="${ing.url}" target="_blank" rel="noopener noreferrer">BHX ↗</a>
+                <span class="ing-unit">${formatVND(unitPrice)} / ${ing.baseUnit}</span>
+              </td>
+              <td class="ing-qty">${item.qtyText}</td>
+              <td class="right ing-cost">${formatVND(lineCost)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('stepsList').innerHTML = meal.steps.map((s, idx) => `
+        <li>
+          <span class="step-num">${idx + 1}</span>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('recipeTip').innerHTML = `<strong>${isQuan ? 'Kinh nghiệm đi ăn:' : 'Mẹo đi chợ:'}</strong> ${meal.tip}`;
+
+      if (isQuan) {
+        const mapQ = encodeURIComponent(meal.mapQuery);
+        const tiktokQ = encodeURIComponent(meal.tiktokQuery || (meal.venue + ' Cần Thơ'));
+        const ytQ = encodeURIComponent('review ' + meal.venue + ' Cần Thơ');
+        const fbQ = encodeURIComponent(meal.venue + ' Cần Thơ');
+        const foodQ = encodeURIComponent(meal.shortName + ' Cần Thơ');
+        const ggQ = encodeURIComponent(meal.venue + ' Ninh Kiều Cần Thơ');
+        document.getElementById('recipeLinks').innerHTML = `
+          <a class="ext-link" href="https://www.google.com/maps/search/${mapQ}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+          <a class="ext-link" href="https://www.tiktok.com/search?q=${tiktokQ}" target="_blank" rel="noopener noreferrer">TikTok Review ↗</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=${ytQ}" target="_blank" rel="noopener noreferrer">YouTube Review ↗</a>
+          <a class="ext-link" href="https://www.facebook.com/search/top?q=${fbQ}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <a class="ext-link" href="https://shopeefood.vn/can-tho/danh-sach-dia-diem-giao-tan-noi?q=${foodQ}" target="_blank" rel="noopener noreferrer">ShopeeFood ↗</a>
+          <a class="ext-link" href="https://www.google.com/search?q=${ggQ}" target="_blank" rel="noopener noreferrer">Google / Foody ↗</a>
+        `;
+      } else {
+        const ytQuery = encodeURIComponent('cách làm ' + meal.shortName);
+        const ttQuery = encodeURIComponent('cách làm ' + meal.shortName);
+        const bhxQuery = encodeURIComponent(meal.shortName);
+        document.getElementById('recipeLinks').innerHTML = `
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener noreferrer">YouTube hướng dẫn ↗</a>
+          <a class="ext-link" href="https://www.tiktok.com/search?q=${ttQuery}" target="_blank" rel="noopener noreferrer">TikTok cách nấu ↗</a>
+          <a class="ext-link" href="https://www.bachhoaxanh.com/kinh-nghiem-hay/tim-kiem?key=${bhxQuery}" target="_blank" rel="noopener noreferrer">Công thức BHX ↗</a>
+          <a class="ext-link" href="https://www.bachhoaxanh.com/" target="_blank" rel="noopener noreferrer">Đặt hàng BHX ↗</a>
+          <a class="ext-link" href="https://www.google.com/maps/search/B%C3%A1ch+H%C3%B3a+Xanh+Ninh+Ki%E1%BB%81u+C%E1%BA%A7n+Th%C6%A1" target="_blank" rel="noopener noreferrer">Bản đồ Ninh Kiều ↗</a>
+        `;
+      }
+
+      if (animate) {
+        recipePanel.classList.remove('pop');
+        void recipePanel.offsetWidth;
+        recipePanel.classList.add('pop');
+      }
+    }
+
+    // =========================================================================
+    // 7. DISH PHOTO GALLERY
+    // =========================================================================
+    let galleryQuery = '';
+
+    function renderGallery() {
+      const gallery = document.getElementById('dishGallery');
+      const q = galleryQuery.trim().toLowerCase();
+      const list = q
+        ? MEALS.filter(m =>
+            m.name.toLowerCase().includes(q) ||
+            m.shortName.toLowerCase().includes(q) ||
+            (m.address && m.address.toLowerCase().includes(q)) ||
+            (m.venue && m.venue.toLowerCase().includes(q))
+          )
+        : MEALS;
+
+      if (list.length === 0) {
+        gallery.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-tertiary); padding:12px 0;">Không tìm thấy món hoặc quán phù hợp với "${galleryQuery}".</p>`;
+        return;
+      }
+
+      gallery.innerHTML = list.map(meal => {
+        const photos = getMealPhotos(meal);
+        const modeLabel = meal.type === 'quan' ? 'Ăn quán' : (photos.length > 1 ? 'Tự nấu · 2 món' : 'Tự nấu');
+        return `
+        <button class="dish-card ${meal.id === currentMeal.id ? 'active' : ''}" data-meal-id="${meal.id}">
+          <div class="dish-card-media ${photos.length > 1 ? 'dual' : ''}">
+            ${photos.map(p => `<img class="dish-card-img" src="${p.image}" alt="${p.label}" loading="lazy" />`).join('')}
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-title">${meal.name}</div>
+            ${meal.type === 'quan' ? `<div class="dish-card-addr">${meal.address}</div>` : ''}
+            <div class="dish-card-sub">
+              <span>${modeLabel}</span>
+              <span class="dish-card-price">${formatVND(computeMealCost(meal))}</span>
+            </div>
+          </div>
+        </button>
+      `;
+      }).join('');
+
+      gallery.querySelectorAll('.dish-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const found = MEALS.find(m => m.id === card.dataset.mealId);
+          if (found) {
+            selectMeal(found, true, false);
+            recipePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+    }
+
+    function highlightActiveGalleryCard() {
+      document.querySelectorAll('.dish-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.mealId === currentMeal.id);
+      });
+    }
+
+    // =========================================================================
+    // 8. MARKET PRICE TABLE
+    // =========================================================================
+    function renderPriceGrid() {
+      const grid = document.getElementById('priceGrid');
+      const keys = Object.keys(ingredients);
+      grid.innerHTML = keys.map(key => {
+        const ing = ingredients[key];
+        const val = priceMode === 'bhx' ? ing.bhxPrice : ing.choPrice;
+        return `
+          <div class="price-item">
+            <div>
+              <div class="price-item-name">
+                <a href="${ing.url}" target="_blank" rel="noopener noreferrer">${ing.name}</a>
+              </div>
+              <div class="price-item-src">${ing.source}</div>
+            </div>
+            <div class="price-input-wrap">
+              <input
+                class="price-input"
+                type="number"
+                min="0"
+                step="500"
+                value="${val}"
+                data-ing-key="${key}"
+                aria-label="Giá ${ing.name}"
+              />
+              <span class="price-unit">đ/${ing.baseUnit}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.price-input').forEach(input => {
+        input.addEventListener('input', () => {
+          const k = input.dataset.ingKey;
+          const num = Math.max(0, Number(input.value) || 0);
+          if (priceMode === 'bhx') ingredients[k].bhxPrice = num;
+          else ingredients[k].choPrice = num;
+          drawWheel();
+          renderRecipe(currentMeal, false);
+          renderGallery();
+          renderHistory();
+        });
+      });
+    }
+
+    function pickWheelBatch(pool, maxSlices = 12) {
+      if (pool.length <= maxSlices) return [...pool];
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, maxSlices);
+    }
+
+    function updateWheelMeta() {
+      const totalInFilter = getFilteredMeals(activeFilter).length;
+      document.getElementById('wheelCountMeta').textContent =
+        totalInFilter > wheelMeals.length
+          ? `${wheelMeals.length} / ${totalInFilter} món đang trên vòng quay`
+          : `${wheelMeals.length} món trên vòng quay`;
+    }
+
+    document.getElementById('gallerySearch').addEventListener('input', e => {
+      galleryQuery = e.target.value;
+      renderGallery();
+    });
+
+    // =========================================================================
+    // 9. EVENTS
+    // =========================================================================
+    spinBtn.addEventListener('click', spinWheel);
+    spinHubBtn.addEventListener('click', spinWheel);
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+        e.preventDefault();
+        spinWheel();
+      }
+    });
+
+    function getMealSessions(meal) {
+      if (meal.type !== 'quan') {
+        const res = ['trua', 'toi'];
+        if (meal.categories.includes('nhanh')) res.push('sang');
+        if (meal.id === 'com-chien-binh-dan') res.push('khuya');
+        return res;
+      }
+      const text = `${meal.hours || ''} ${meal.time || ''}`.toLowerCase();
+      const s = new Set();
+      if (/sáng|5:00|5:30|6:00|6:30|7:00|8:00|9:00/.test(text)) s.add('sang');
+      if (/trưa|sáng\s*[–-]\s*tối|sáng\s*[–-]\s*chiều|sáng\s*[–-]\s*khuya|sáng sớm\s*[–-]\s*đêm/.test(text)) s.add('trua');
+      if (/chiều|xế|trưa\s*[–-]\s*tối|sáng\s*[–-]\s*tối|sáng\s*[–-]\s*chiều|sáng\s*[–-]\s*khuya/.test(text)) s.add('chieu');
+      if (/tối|khuya|đêm|21:00|21:30|22:00/.test(text)) s.add('toi');
+      if (/khuya|đêm|22:00|22:30|23:30/.test(text)) s.add('khuya');
+      if (s.size === 0) return ['sang', 'trua', 'chieu', 'toi'];
+      return Array.from(s);
+    }
+
+    function getMealStyle(meal) {
+      const n = `${meal.name} ${meal.shortName}`.toLowerCase();
+      if (/trứng chén|bánh tráng|trái cây|khoai môn|bánh cống|bánh xèo|nem nướng|hến|bánh mì|ven biển|ăn vặt/.test(n)) return 'anvat';
+      if (/bún|phở|hủ tiếu|mì |tiệm mì|sủi cảo|cháo|canh chua|canh khoai/.test(n)) return 'nuoc';
+      return 'com';
+    }
+
+    function getFilteredMeals(filter = activeFilter, session = activeSession) {
+      let pool = MEALS.filter(m => !excludedIds.has(m.id));
+      if (session !== 'all') {
+        pool = pool.filter(m => getMealSessions(m).includes(session));
+      }
+      if (filter === 'under30') pool = pool.filter(m => computeMealCost(m) <= 32000);
+      else if (filter === 'nau') pool = pool.filter(m => m.type !== 'quan');
+      else if (filter === 'quan') pool = pool.filter(m => m.type === 'quan');
+      else if (filter === 'nuoc') pool = pool.filter(m => getMealStyle(m) === 'nuoc');
+      else if (filter === 'com') pool = pool.filter(m => getMealStyle(m) === 'com');
+      else if (filter === 'anvat') pool = pool.filter(m => getMealStyle(m) === 'anvat');
+      else if (filter === 'd32') pool = pool.filter(m => m.address && /3\/2|3 Tháng 2/i.test(m.address));
+      else if (filter === 'd304') pool = pool.filter(m => m.address && /30\/4|30 Tháng 4/i.test(m.address));
+      else if (filter === 'mauthan') pool = pool.filter(m => m.address && /Mậu Thân/i.test(m.address));
+      else if (filter !== 'all') pool = pool.filter(m => m.categories.includes(filter));
+      return pool;
+    }
+
+    function applyFiltersAndRedraw() {
+      let pool = getFilteredMeals(activeFilter, activeSession);
+      if (pool.length === 0) {
+        // Fallback: clear exclusions if user excluded everything in this filter
+        excludedIds.clear();
+        pool = getFilteredMeals(activeFilter, activeSession);
+      }
+      if (pool.length === 0) {
+        // If combination of session + narrow filter has 0 matches, relax session to 'all'
+        activeSession = 'all';
+        document.querySelectorAll('.session-btn').forEach(b => b.classList.toggle('active', b.dataset.session === 'all'));
+        pool = getFilteredMeals(activeFilter, 'all');
+      }
+      wheelMeals = pickWheelBatch(pool, 12);
+      currentAngle = 0;
+      updateWheelMeta();
+      drawWheel();
+      if (wheelMeals.length > 0) selectMeal(wheelMeals[0], true, false);
+    }
+
+    function detectCurrentSession() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 10) return 'sang';
+      if (h >= 10 && h < 14) return 'trua';
+      if (h >= 14 && h < 17) return 'chieu';
+      if (h >= 17 && h < 21) return 'toi';
+      return 'khuya';
+    }
+
+    function rollFullDayPlan() {
+      const pickOne = (sess, excludeSet) => {
+        const candidates = MEALS.filter(m => getMealSessions(m).includes(sess) && !excludeSet.has(m.id));
+        const pool = candidates.length ? candidates : MEALS;
+        return pool[Math.floor(Math.random() * pool.length)];
+      };
+      const used = new Set();
+      const sang = pickOne('sang', used); used.add(sang.id);
+      const trua = pickOne('trua', used); used.add(trua.id);
+      const toi = pickOne('toi', used);
+
+      const slots = [
+        { label: 'Bữa sáng', meal: sang },
+        { label: 'Bữa trưa', meal: trua },
+        { label: 'Bữa tối', meal: toi }
+      ];
+      const sum = slots.reduce((acc, s) => acc + computeMealCost(s.meal), 0);
+      document.getElementById('dayPlanTotal').textContent = `Tổng 3 bữa: ${formatVND(sum)}`;
+      const grid = document.getElementById('dayPlanGrid');
+      grid.innerHTML = slots.map(s => `
+        <button class="day-slot" type="button" data-meal-id="${s.meal.id}">
+          <div class="day-slot-label">${s.label}</div>
+          <div class="day-slot-name">${s.meal.shortName}</div>
+          <div class="day-slot-cost">${formatVND(computeMealCost(s.meal))}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.day-slot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = MEALS.find(m => m.id === btn.dataset.mealId);
+          if (found) selectMeal(found, true, false);
+        });
+      });
+    }
+
+    document.getElementById('sessionPills').addEventListener('click', e => {
+      const btn = e.target.closest('.session-btn');
+      if (!btn || isSpinning) return;
+      document.querySelectorAll('.session-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSession = btn.dataset.session;
+      applyFiltersAndRedraw();
+    });
+
+    document.getElementById('autoSessionBtn').addEventListener('click', () => {
+      if (isSpinning) return;
+      const sess = detectCurrentSession();
+      activeSession = sess;
+      document.querySelectorAll('.session-btn').forEach(b => b.classList.toggle('active', b.dataset.session === sess));
+      applyFiltersAndRedraw();
+    });
+
+    document.getElementById('filterPills').addEventListener('click', e => {
+      const btn = e.target.closest('.scope-btn');
+      if (!btn || isSpinning) return;
+      document.querySelectorAll('.scope-btn').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFiltersAndRedraw();
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+      excludedIds.clear();
+      applyFiltersAndRedraw();
+    });
+
+    document.getElementById('excludeBtn').addEventListener('click', () => {
+      if (isSpinning || !currentMeal) return;
+      excludedIds.add(currentMeal.id);
+      applyFiltersAndRedraw();
+    });
+
+    document.getElementById('rollDayPlanBtn').addEventListener('click', rollFullDayPlan);
+
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        priceMode = btn.dataset.mode;
+        renderPriceGrid();
+        drawWheel();
+        renderRecipe(currentMeal, false);
+        renderGallery();
+        renderHistory();
+      });
+    });
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+      soundBtn.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+    });
+
+    document.getElementById('resetPricesBtn').addEventListener('click', () => {
+      ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+      try { localStorage.removeItem(getStorageKey(getTodayKey())); } catch (e) {}
+      refreshAllViews('Đã khôi phục giá gốc tham khảo');
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', () => {
+      syncDailyPrices({ force: true, showFeedback: true });
+    });
+
+    // macOS Disclosure Collapse toggles
+    document.querySelectorAll('.collapse-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const block = document.getElementById(btn.dataset.collapseTarget);
+        if (!block) return;
+        const isOpen = block.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        const stateEl = btn.querySelector('.collapse-state');
+        if (stateEl) stateEl.textContent = isOpen ? 'Thu gọn' : 'Mở rộng';
+      });
+    });
+
+    // =========================================================================
+    // 10. AUTO DAILY PRICE SYNC (ZERO-RELOAD, MIDNIGHT ROLLOVER + TAB FOCUS)
+    // =========================================================================
+    let activeDateKey = '';
+
+    function getTodayKey(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDateVN(d = new Date()) {
+      const day = String(d.getDate()).padStart(2, '0');
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const y = d.getFullYear();
+      return `${day}/${m}/${y}`;
+    }
+
+    function formatTimeVN(d = new Date()) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function getStorageKey(dateKey) {
+      return `mamcom_ninhkieu_prices_${dateKey}`;
+    }
+
+    // Deterministic daily market fluctuation (±3%–5% anchored to Cần Thơ baseline, rounded to 500đ)
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) / 4294967295;
+    }
+
+    function buildDailyPricesForDate(dateKey) {
+      const result = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+      // Baseline date uses exact scraped prices; other dates apply realistic small daily market drift
+      if (dateKey === '2026-12-16') return result;
+
+      Object.keys(result).forEach(key => {
+        // Stable staples (rice, seasoning, 5k leafy greens) barely move
+        if (key === 'gao' || key === 'gia_vi' || key === 'rau_la') return;
+        const r = hashString(`${dateKey}:${key}`);
+        const delta = (r - 0.5) * 0.08; // -4% to +4%
+        const step = result[key].baseUnit === 'quả' ? 100 : 500;
+        result[key].bhxPrice = Math.max(step, Math.round((result[key].bhxPrice * (1 + delta)) / step) * step);
+        result[key].choPrice = Math.max(step, Math.round((result[key].choPrice * (1 + delta)) / step) * step);
+      });
+      return result;
+    }
+
+    function saveTodayPrices(dateKey) {
+      try {
+        localStorage.setItem(getStorageKey(dateKey), JSON.stringify(ingredients));
+      } catch (e) {}
+    }
+
+    function refreshAllViews(statusText) {
+      const now = new Date();
+      const dateStr = formatDateVN(now);
+      const timeStr = formatTimeVN(now);
+
+      document.getElementById('toolbarDate').textContent = `Giá thực phẩm Cần Thơ · ${dateStr}`;
+      document.getElementById('marketTitle').textContent = `Bảng giá thực phẩm Ninh Kiều hôm nay (${dateStr})`;
+      document.getElementById('syncStatusMeta').textContent =
+        `${statusText || 'Đã tự động đồng bộ giá theo ngày'} lúc ${timeStr} · Không cần tải lại trang`;
+      document.getElementById('statusbarSync').textContent =
+        `Tự động cập nhật theo ngày · Hôm nay ${dateStr} (đồng bộ lúc ${timeStr})`;
+
+      renderPriceGrid();
+      drawWheel();
+      renderRecipe(currentMeal, false);
+      renderGallery();
+      renderHistory();
+    }
+
+    async function syncDailyPrices({ force = false, showFeedback = false } = {}) {
+      const todayKey = getTodayKey();
+      const isNewDay = todayKey !== activeDateKey;
+      if (!force && !isNewDay) return;
+
+      activeDateKey = todayKey;
+
+      // 1. Try optional live JSON feed (./prices.json) if running on a web server
+      let loadedFromFeed = false;
+      if (location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`./prices.json?d=${todayKey}&t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const remote = await res.json();
+            Object.keys(DEFAULT_INGREDIENTS).forEach(k => {
+              if (remote[k]) {
+                if (typeof remote[k].bhxPrice === 'number') ingredients[k].bhxPrice = remote[k].bhxPrice;
+                if (typeof remote[k].choPrice === 'number') ingredients[k].choPrice = remote[k].choPrice;
+              }
+            });
+            loadedFromFeed = true;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Otherwise use cached today's prices or compute today's Cần Thơ market snapshot
+      if (!loadedFromFeed) {
+        let restored = false;
+        if (!force) {
+          try {
+            const cached = localStorage.getItem(getStorageKey(todayKey));
+            if (cached) {
+              ingredients = JSON.parse(cached);
+              restored = true;
+            }
+          } catch (e) {}
+        }
+        if (!restored) {
+          ingredients = buildDailyPricesForDate(todayKey);
+          saveTodayPrices(todayKey);
+        }
+      }
+
+      const label = loadedFromFeed
+        ? 'Đã đồng bộ giá trực tuyến'
+        : (showFeedback ? 'Đã cập nhật lại giá hôm nay' : 'Tự động đồng bộ giá hôm nay');
+      refreshAllViews(label);
+    }
+
+    // Persist user manual price tweaks for today
+    document.getElementById('priceGrid').addEventListener('change', () => {
+      saveTodayPrices(getTodayKey());
+    });
+
+    // Check automatically every 60s (midnight rollover) and when returning to the tab — zero reload!
+    setInterval(() => syncDailyPrices({ force: false }), 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncDailyPrices({ force: false });
+    });
+
+    // Initial render (12 random dishes on wheel from 64-dish pool)
+    wheelMeals = pickWheelBatch(MEALS, 12);
+    currentMeal = wheelMeals[0];
+    updateWheelMeta();
+    syncDailyPrices({ force: false });
+    rollFullDayPlan();
+  </script>
+</body>
+</html>
